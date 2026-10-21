@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Пора отпускать? Тест для родителей – ГМД-медиа</title>
+<meta name="description" content="Тест детского психолога для родителей детей 7–12 лет: готов ли ребёнок ходить один и готовы ли вы его отпустить. Результат сразу, без регистрации. План на две недели, договор о прогулке, карточка в рюкзак и 30 дней тарифа в приложении «Где мои дети».">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&family=Noto+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   «Пора отпускать?» – посадочная с тестом психолога. v2
+   Токены – дизайн-система «Где мои дети» (decks/deck-system-fmk).
+   ============================================================ */
+:root{
+  --blue:#0085FF; --blue-deep:#065EB1; --blue-300:#57AEFF; --blue-200:#99CEFF; --blue-100:#E5F3FF; --blue-050:#F5F9FF;
+  --pink:#F23F57; --pink-soft:#FDE7EB;
+  --ink:#1B1B1B; --ink-2:#1F252E; --gray:#5D6974; --gray-2:#8A96A3; --line:#E4EFFA; --white:#FFFFFF; --good:#1FA463; --good-soft:#E6F6EC;
+  --r-sm:12px; --r-md:20px; --r-lg:24px;
+  --col:600px; --gutter:20px;
+  --shadow:0 12px 32px -16px rgba(6,94,177,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font-family:"Noto Sans","Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,.display{font-family:"Mulish","Noto Sans",sans-serif;font-weight:800;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+p{text-wrap:pretty}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--blue)}
+.wrap{width:100%;max-width:var(--col);margin:0 auto;padding:0 var(--gutter)}
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hand{font-family:"Caveat",cursive;font-weight:600}
+
+/* ---- шапка ---- */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand .pin{width:34px;height:34px;border-radius:10px;overflow:hidden;background:var(--blue-050);border:1px solid var(--line);display:grid;place-items:center}
+.brand .pin svg{width:34px;height:34px;display:block}
+.brand .word{height:16px;display:block}
+.brand .word path{fill:var(--gray)}
+.top .media{font-size:13px;font-weight:600;color:var(--blue);background:var(--blue-050);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+/* ---- общие ---- */
+.kicker{font-size:14px;font-weight:600;color:var(--blue);letter-spacing:.02em;text-transform:uppercase}
+.lead{font-size:18px;line-height:1.5;color:var(--gray)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn>span{text-align:center}
+.btn.primary{background:var(--blue);color:var(--white);box-shadow:0 14px 30px -14px rgba(0,133,255,.55)}
+.btn.primary:hover{background:var(--blue-deep)}
+.btn.primary:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btn.ghost{background:var(--white);color:var(--blue);border:1.5px solid var(--blue-200)}
+.btn.ghost:hover{background:var(--blue-050)}
+.btn.soft{background:var(--blue-100);color:var(--blue-deep)}
+.btn.soft:hover{background:var(--blue-200)}
+.btn.block{width:100%}
+.btn svg{width:20px;height:20px;flex:none}
+.micro{font-size:14px;color:var(--gray-2);text-align:center;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--blue-deep);background:var(--blue-100);border-radius:999px;padding:7px 14px}
+.card{background:var(--blue-050);border-radius:var(--r-md);padding:22px}
+.tint{background:var(--blue-050)}
+
+/* ---- интро ---- */
+.hero{padding:36px 0 24px}
+.hero h1{font-size:46px;line-height:1.02;margin:14px 0 16px}
+.hero .lead{max-width:560px}
+.hero .cta{margin-top:24px}
+.invite{margin-top:18px}
+.invite .ava{width:24px;height:24px;border-radius:50%;background:var(--blue-200);display:inline-grid;place-items:center;font-size:11px;font-weight:800;color:var(--blue-deep)}
+.resume{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.resume .btn{min-height:46px;font-size:15px;padding:0 16px;border-radius:14px}
+
+/* виджет приложения на интро */
+.widget{margin:30px 0 0;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.widget .map{position:relative;height:210px;background:var(--blue-050);overflow:hidden}
+.widget .map svg{position:absolute;inset:0;width:100%;height:100%}
+.widget .pinlabel{position:absolute;left:50%;top:44%;transform:translate(-50%,-110%);background:var(--ink);color:var(--white);font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.widget .pinlabel::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.widget .pindot{position:absolute;left:50%;top:44%;width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid var(--white);transform:translate(-50%,-50%);box-shadow:0 0 0 8px rgba(0,133,255,.18)}
+.widget .pindot::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(0,133,255,.35);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.widget .notif{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.widget .notif .ic{width:38px;height:38px;border-radius:11px;background:var(--blue-050);display:grid;place-items:center}
+.widget .notif .ic svg{width:26px;height:26px}
+.widget .notif .t{font-weight:700;font-size:15px}
+.widget .notif .d{font-size:13px;color:var(--gray)}
+.widget .notif .tm{font-size:12px;color:var(--gray-2)}
+.what{margin-top:22px}
+.what h3{font-size:15px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.what ol{list-style:none;display:grid;gap:8px}
+.what li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.what li i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--blue-100);color:var(--blue-deep);font-family:"Mulish",sans-serif;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.what li.main{font-weight:600;color:var(--ink)}
+.what li.main i{background:var(--blue);color:var(--white)}
+
+/* голосовое психолога */
+.voice{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;background:var(--blue-050);border-radius:var(--r-md);padding:14px 16px;margin-top:16px;cursor:pointer}
+.voice .play{width:48px;height:48px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:var(--white)}
+.voice .play svg{width:20px;height:20px;fill:currentColor}
+.voice .play.off{background:var(--blue-200)}
+.voice .l{font-size:14px;font-weight:600}
+.voice .wave{display:flex;gap:3px;align-items:center;height:22px;margin-top:6px;overflow:hidden}
+.voice .wave i{display:block;width:3px;border-radius:2px;background:var(--blue-200);height:30%;flex:none}
+.voice .wave i:nth-child(3n){height:70%} .voice .wave i:nth-child(4n){height:50%} .voice .wave i:nth-child(5n){height:90%} .voice .wave i:nth-child(7n){height:40%}
+.voice .s{font-size:12.5px;color:var(--gray-2);margin-top:4px}
+.author{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;padding:22px 0}
+.author .ph{width:56px;height:56px;border-radius:50%;background:var(--blue-100);display:grid;place-items:center;font-family:"Mulish",sans-serif;font-weight:800;color:var(--blue-deep);font-size:18px}
+.author .n{font-weight:700}
+.author .n .ph-name{border-bottom:1.5px dashed var(--blue-200);cursor:help}
+.author .r{font-size:14px;color:var(--gray)}
+.how{padding:30px 0 40px}
+.how h2{font-size:24px;margin-bottom:16px}
+.how .blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.how .b{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+.how .b .n{font-family:"Mulish",sans-serif;font-weight:800;font-size:28px;color:var(--blue);line-height:1}
+.how .b .l{font-size:14px;font-weight:600;margin-top:6px}
+.how .b .s{font-size:12.5px;color:var(--gray);margin-top:2px}
+.how .note{font-size:14px;color:var(--gray);margin-top:16px}
+
+/* ---- старт: про кого тест ---- */
+.start{padding:28px 0 60px;min-height:70vh}
+.start h2{font-size:30px;line-height:1.1;margin:10px 0 8px}
+.start .lead{margin-bottom:24px}
+.field{display:grid;gap:8px;margin-bottom:18px}
+.field label{font-size:13.5px;font-weight:600;color:var(--gray)}
+.field input{font:inherit;font-size:18px;padding:15px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);outline:none;transition:border-color .15s}
+.field input:focus{border-color:var(--blue)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button,.ages button{min-height:50px;border-radius:14px;background:var(--blue-050);border:1.5px solid transparent;font-weight:600;font-size:16px;transition:all .15s}
+.seg button.on,.ages button.on{background:var(--blue-100);border-color:var(--blue);color:var(--blue-deep)}
+.ages{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ages button{font-family:"Mulish",sans-serif;font-weight:800;font-size:18px}
+.start .btn{margin-top:8px}
+.start .priv{font-size:13px;color:var(--gray-2);margin-top:12px;text-align:center}
+
+/* ---- тест ---- */
+.quiz{padding:22px 0 60px;min-height:70vh}
+.progress{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.progress .bar{flex:1;height:6px;border-radius:999px;background:var(--blue-100);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .4s ease}
+.progress .num{font-size:14px;font-weight:600;color:var(--gray);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qcard .qtag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--blue);background:var(--blue-050);border-radius:999px;padding:6px 12px;margin-bottom:16px}
+.qcard .qtag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.qcard h2{font-size:26px;line-height:1.2;margin-bottom:8px}
+.qcard .hint{font-size:15px;color:var(--gray);margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:center;text-align:left;width:100%;padding:16px 18px;border-radius:16px;background:var(--blue-050);border:1.5px solid transparent;font-size:16.5px;line-height:1.4;transition:border-color .15s ease,background .15s ease}
+.opt .radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--blue-200);background:var(--white);display:grid;place-items:center;transition:all .15s ease}
+.opt .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--white);transform:scale(0);transition:transform .15s ease}
+.opt:hover{border-color:var(--blue-200);background:var(--blue-100)}
+.opt.on{border-color:var(--blue);background:var(--blue-100)}
+.opt.on .radio{border-color:var(--blue);background:var(--blue)}
+.opt.on .radio::after{transform:scale(1)}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.qnav .back{font-size:15px;font-weight:600;color:var(--gray);display:inline-flex;align-items:center;gap:6px;padding:8px 0}
+.qnav .back:disabled{opacity:.35;cursor:default}
+.qnav .back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qnav .skip{font-size:14px;color:var(--gray-2)}
+
+/* ---- маршрут (интерактив) ---- */
+.mapbox{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--blue-050);position:relative}
+.mapbox svg{display:block;width:100%;height:auto}
+.rctrl{margin-top:16px;display:grid;gap:16px}
+.rctrl .lbl{font-size:13.5px;font-weight:600;color:var(--gray);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rctrl .lbl b{font-family:"Mulish",sans-serif;font-weight:800;color:var(--ink);font-size:16px}
+.rctrl .lbl b.dark{color:var(--blue-deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:0 14px;border-radius:999px;background:var(--blue-050);border:1.5px solid transparent;font-size:14.5px;font-weight:600;color:var(--ink-2);transition:all .15s}
+.chips button.on{background:var(--blue-100);border-color:var(--blue);color:var(--blue-deep)}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--blue-200),var(--blue-deep));outline:none}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--white);border:3px solid var(--blue);box-shadow:0 4px 12px rgba(6,94,177,.25);cursor:pointer}
+.range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--white);border:3px solid var(--blue);cursor:pointer}
+.rnote{font-size:14px;color:var(--gray);margin-top:8px;min-height:21px}
+.route .next{margin-top:22px}
+
+/* ---- результат ---- */
+.res-head{padding:34px 0 26px;background:var(--blue-050);border-bottom:1px solid var(--line)}
+.res-head .kicker{margin-bottom:10px}
+.res-head h1{font-size:38px;line-height:1.05;margin-bottom:12px}
+.res-head .lead{font-size:17.5px;color:var(--ink-2)}
+.scales{display:grid;gap:14px;margin-top:24px}
+.scale{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.scale .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.scale .l{font-size:14px;font-weight:600;color:var(--gray)}
+.scale .v{font-family:"Mulish",sans-serif;font-weight:800;font-size:16px;color:var(--ink)}
+.scale .track{position:relative;height:10px;border-radius:999px;background:var(--blue-100);overflow:hidden}
+.scale .track i{display:block;height:100%;width:0;border-radius:999px;background:var(--blue);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.scale.anx .track i{background:var(--blue-300)}
+.scale .legend{display:flex;justify-content:space-between;font-size:12px;color:var(--gray-2);margin-top:6px}
+.resmap{margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--white)}
+.resmap .mapbox{border:0;border-radius:0}
+.resmap .cap{padding:12px 14px;font-size:14px;line-height:1.5;color:var(--ink-2);border-top:1px solid var(--line)}
+.resmap .cap b{color:var(--ink)}
+.psy{padding:28px 0 8px}
+.psy .author{padding:0 0 18px}
+.psy p{font-size:17px;line-height:1.6;color:var(--ink-2);margin-bottom:14px}
+.psy p:last-child{margin-bottom:0}
+.psy .sign{font-size:14px;color:var(--gray);margin-top:16px}
+
+/* ---- проверки: ребёнок и партнёр ---- */
+.checks{padding:22px 0 6px;display:grid;gap:14px}
+.check{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+.check .k{font-size:13px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.check h3{font-size:21px;line-height:1.2;margin-bottom:8px}
+.check p{font-size:15.5px;color:var(--ink-2)}
+.check .btn{margin-top:14px;min-height:50px;font-size:16px;border-radius:14px}
+.cmp{margin-top:16px;display:grid;gap:8px}
+.cmp .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;background:var(--blue-050);border-radius:14px;padding:12px 14px}
+.cmp .row .s{font-size:13px;font-weight:600;color:var(--gray);margin-bottom:4px}
+.cmp .row .a{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.cmp .row .a b{color:var(--ink);font-weight:600}
+.cmp .tag{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;max-width:112px;text-align:center;line-height:1.3}
+.cmp .tag.ok{background:var(--good-soft);color:var(--good)}
+.cmp .tag.gap{background:var(--blue-100);color:var(--blue-deep)}
+.cmp-sum{margin-top:12px;font-size:15.5px;line-height:1.55;color:var(--ink-2);background:var(--white);border:1.5px solid var(--blue-200);border-radius:14px;padding:14px 16px}
+.cmp-sum b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.duo .col{background:var(--blue-050);border-radius:14px;padding:12px 14px}
+.duo .col .who{font-size:12.5px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.duo .mini{margin-bottom:10px}
+.duo .mini .l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--gray);margin-bottom:4px;gap:6px}
+.duo .mini .l b{color:var(--ink);font-weight:700;text-align:right}
+.duo .mini .t{height:8px;border-radius:999px;background:var(--blue-100);overflow:hidden}
+.duo .mini .t i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.duo .mini.anx .t i{background:var(--blue-300)}
+
+/* ---- набор ---- */
+.kit{padding:26px 0 40px}
+.kit h2{font-size:28px;margin-bottom:6px}
+.kit .sub{color:var(--gray);margin-bottom:20px}
+.items{display:grid;gap:14px}
+.item{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.item .head{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;padding:18px 20px}
+.item .num{width:40px;height:40px;border-radius:50%;background:var(--blue-100);color:var(--blue-deep);font-family:"Mulish",sans-serif;font-weight:800;font-size:17px;display:grid;place-items:center}
+.item .ttl{font-family:"Mulish",sans-serif;font-weight:700;font-size:18px;line-height:1.25}
+.item .dsc{font-size:14px;color:var(--gray);margin-top:2px}
+.item summary{list-style:none;cursor:pointer}
+.item summary::-webkit-details-marker{display:none}
+.item .arrow{width:32px;height:32px;border-radius:50%;background:var(--blue-050);display:grid;place-items:center;transition:transform .25s ease}
+.item .arrow svg{width:16px;height:16px;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.item[open] .arrow{transform:rotate(180deg)}
+.item .body{padding:0 20px 22px}
+
+/* тариф */
+.item.main{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.item.main .num{background:rgba(255,255,255,.18);color:var(--white)}
+.item.main .ttl{color:var(--white)}
+.item.main .dsc{color:rgba(255,255,255,.82)}
+.item.main .head{padding-bottom:6px}
+.item.main .body{padding-top:10px}
+.item.main .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--pink);background:var(--white);border-radius:999px;padding:6px 12px;margin-bottom:14px}
+.item.main .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.item.main .btn.white{background:var(--white);color:var(--blue-deep);box-shadow:0 14px 30px -14px rgba(0,0,0,.35)}
+.item.main .btn.white:hover{background:var(--blue-050)}
+.demo{background:var(--white);border-radius:16px;padding:14px 14px 12px;margin:0 0 16px;color:var(--ink)}
+.demo .dl{font-size:13px;font-weight:600;color:var(--gray);margin-bottom:10px}
+.demo .dl b{color:var(--ink)}
+.demo .dbtns{display:grid;gap:8px}
+.demo .dbtn{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;background:var(--blue-050);border:1.5px solid transparent;transition:all .15s}
+.demo .dbtn:hover{border-color:var(--blue-200)}
+.demo .dbtn:active{transform:scale(.99)}
+.demo .dbtn .di{width:34px;height:34px;border-radius:10px;background:var(--blue-100);display:grid;place-items:center}
+.demo .dbtn .di svg{width:19px;height:19px;stroke:var(--blue);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.demo .dbtn .dt{font-weight:700;font-size:14.5px}
+.demo .dbtn .dd{font-size:12.5px;color:var(--gray)}
+.demo .dbtn .go{font-size:12.5px;font-weight:700;color:var(--blue);white-space:nowrap}
+.promo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;margin:14px 0 0}
+.promo .pl{font-size:13px;color:rgba(255,255,255,.8)}
+.promo .pc{font-family:"Mulish",sans-serif;font-weight:800;font-size:20px;letter-spacing:.06em}
+.promo button{font-size:13px;font-weight:700;background:var(--white);color:var(--blue-deep);border-radius:999px;padding:8px 12px}
+.fine{font-size:13px;line-height:1.5;color:rgba(255,255,255,.78);margin-top:14px}
+
+/* пуш-уведомление (демо) */
+.push{position:fixed;top:12px;left:50%;transform:translate(-50%,-140%);width:min(92vw,420px);z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px;box-shadow:0 18px 50px -12px rgba(0,0,0,.35);padding:12px 14px;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+.push.show{transform:translate(-50%,0)}
+.push .ic{width:40px;height:40px;border-radius:11px;overflow:hidden;display:grid;place-items:center}
+.push .ic svg{width:40px;height:40px}
+.push .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.push .app{font-size:12px;font-weight:600;color:var(--gray)}
+.push .tm{font-size:12px;color:var(--gray-2)}
+.push .t{font-weight:700;font-size:15px;line-height:1.3;margin-top:2px;color:var(--ink)}
+.push .b{font-size:13.5px;color:var(--ink-2);line-height:1.4}
+
+/* план */
+.stages{display:grid;gap:10px}
+.stage{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;background:var(--blue-050);border-radius:16px;padding:14px 16px}
+.stage .d{font-family:"Mulish",sans-serif;font-weight:800;font-size:14px;color:var(--blue);line-height:1.2;padding-top:3px}
+.stage .d small{display:block;font-family:"Noto Sans",sans-serif;font-weight:600;font-size:11px;color:var(--gray-2);text-transform:uppercase;letter-spacing:.04em}
+.stage .t{font-weight:700;font-size:16px;margin-bottom:3px}
+.stage .x{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.stage .x b{color:var(--ink)}
+.item .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.item .actions .btn{min-height:48px;padding:0 18px;font-size:15px;border-radius:14px}
+
+/* договор */
+.contract{background:var(--white);border:1.5px solid var(--blue-200);border-radius:var(--r-md);padding:22px 20px;position:relative}
+.contract h3{font-size:20px;text-align:center;margin-bottom:4px}
+.contract .who{font-size:14px;color:var(--gray);text-align:center;margin-bottom:18px}
+.contract ol{list-style:none;counter-reset:c;display:grid;gap:12px}
+.contract li{counter-increment:c;display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.contract li::before{content:counter(c);width:28px;height:28px;border-radius:50%;background:var(--blue-100);color:var(--blue-deep);font-family:"Mulish",sans-serif;font-weight:800;font-size:14px;display:grid;place-items:center}
+.contract li .app{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--blue-deep);background:var(--blue-050);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-top:6px}
+.contract li .app svg{width:12px;height:12px;stroke:var(--blue);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.contract .blank{display:inline-block;min-width:64px;border-bottom:1.5px solid var(--blue-200);margin:0 2px}
+.contract .signs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
+.contract .signs div{font-size:13px;color:var(--gray)}
+.contract .signs .line{display:block;height:34px;border-bottom:1.5px solid var(--blue-200);margin-bottom:6px;font-size:24px;line-height:34px;color:var(--ink-2);padding-left:6px}
+
+/* карточка */
+.gen{display:grid;gap:12px}
+.gen label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--gray)}
+.gen input{font:inherit;font-size:16px;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);outline:none;transition:border-color .15s}
+.gen input:focus{border-color:var(--blue)}
+.preview{margin-top:16px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--blue-050);padding:16px}
+.pcard{background:var(--white);border-radius:18px;padding:22px 20px;border:2px solid var(--blue);max-width:360px;margin:0 auto;box-shadow:var(--shadow)}
+.pcard .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.pcard .n{font-family:"Mulish",sans-serif;font-weight:800;font-size:28px;line-height:1.05;margin:6px 0 14px;word-break:break-word}
+.pcard .f{font-size:13px;color:var(--gray)}
+.pcard .v{font-family:"Mulish",sans-serif;font-weight:800;font-size:20px;color:var(--ink);margin:2px 0 10px;word-break:break-word}
+.pcard .foot{font-size:12.5px;line-height:1.45;color:var(--ink-2);background:var(--blue-050);border-radius:12px;padding:10px 12px;margin-top:6px}
+.pcard .lg{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:11px;color:var(--gray-2)}
+.pcard .lg svg{width:16px;height:16px}
+
+/* разговоры */
+.talk{background:var(--blue-050);border-radius:16px;padding:16px;margin-bottom:12px}
+.talk.rec{border:1.5px solid var(--blue)}
+.talk .rec-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--white);background:var(--blue);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.talk .w{font-size:12.5px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.talk h4{font-family:"Mulish",sans-serif;font-weight:700;font-size:17px;margin-bottom:10px}
+.talk .line{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:15px;line-height:1.5;margin-bottom:8px}
+.talk .line .who{font-weight:700;color:var(--gray);font-size:13px;padding-top:3px;word-break:break-word}
+.talk .line.child .who{color:var(--blue)}
+.talk .dont{font-size:14px;line-height:1.5;color:var(--ink-2);border-top:1px dashed var(--blue-200);padding-top:10px;margin-top:10px}
+.talk .dont b{color:var(--blue-deep)}
+
+/* ---- детская версия ---- */
+.kid{padding:26px 0 60px;min-height:70vh}
+.kid .kq{font-size:28px;line-height:1.2;margin:14px 0 20px}
+.kid .opts{gap:12px}
+.kid .opt{font-size:18px;padding:20px 18px;grid-template-columns:34px 1fr;border-radius:20px}
+.kid .opt .ltr{width:34px;height:34px;border-radius:50%;background:var(--white);border:2px solid var(--blue-200);display:grid;place-items:center;font-family:"Mulish",sans-serif;font-weight:800;color:var(--blue-deep);font-size:15px}
+.kid .opt.on .ltr{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.kid .handoff{background:var(--blue-050);border-radius:var(--r-lg);padding:28px 20px;text-align:center}
+.kid .handoff .big{font-family:"Mulish",sans-serif;font-weight:800;font-size:30px;line-height:1.1;margin:10px 0}
+.kid .handoff p{color:var(--ink-2);font-size:16px}
+.kid .handoff .btn{margin-top:18px}
+.kid .done{text-align:center;padding:30px 0}
+.kid .done .big{font-family:"Mulish",sans-serif;font-weight:800;font-size:32px;margin-bottom:8px}
+.kid .done p{color:var(--ink-2)}
+
+/* финал и футер */
+.final{padding:10px 0 40px}
+.final .card{display:grid;gap:14px}
+.final h3{font-size:22px}
+.final p{color:var(--ink-2)}
+.restart{display:block;text-align:center;font-size:14px;color:var(--gray);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--gray-2)}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+footer p{margin-top:14px;line-height:1.55;max-width:560px}
+footer a{color:var(--gray);text-decoration:none}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s ease}
+.sticky.show{transform:none}
+.sticky .wrap{display:flex;gap:10px;align-items:center}
+.sticky .btn{flex:1;min-height:52px;font-size:16px}
+.pad-sticky{height:84px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--ink);color:var(--white);font-size:14px;font-weight:600;border-radius:999px;padding:10px 16px;opacity:0;pointer-events:none;transition:all .25s ease;z-index:70;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:720px){
+  :root{--gutter:28px}
+  .hero{padding:56px 0 36px}
+  .hero h1{font-size:64px}
+  .hero .lead{font-size:20px}
+  .qcard h2{font-size:30px}
+  .res-head h1{font-size:50px}
+  .scales{grid-template-columns:1fr 1fr}
+  .checks{grid-template-columns:1fr 1fr}
+  .sticky{display:none}
+  .pad-sticky{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= шапка ================= -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" onclick="return goIntro()">
+      <span class="pin" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30C0 19.499 0 14.2485 2.04363 10.2377C3.84125 6.70964 6.70964 3.84125 10.2377 2.04363C14.2485 0 19.499 0 30 0H34C44.501 0 49.7515 0 53.7623 2.04363C57.2904 3.84125 60.1587 6.70964 61.9564 10.2377C64 14.2485 64 19.499 64 30V34C64 44.501 64 49.7515 61.9564 53.7623C60.1587 57.2904 57.2904 60.1587 53.7623 61.9564C49.7515 64 44.501 64 34 64H30C19.499 64 14.2485 64 10.2377 61.9564C6.70964 60.1587 3.84125 57.2904 2.04363 53.7623C0 49.7515 0 44.501 0 34V30Z" fill="white"/><path d="M36.875 56.375V52.5H37.7948C38.0284 52.0886 38.1939 51.6385 38.2912 51.0997C38.3885 50.5609 38.375 49.8752 38.375 49.0425V47H44.75V52.5H46V56.375H43.75V54.5H39V56.375H36.875ZM40.0432 52.5147H42.35V48.925H40.598V49.7185C40.598 50.2279 40.5493 50.7373 40.452 51.2467C40.3547 51.7561 40.2184 52.162 40.0432 52.5147Z" fill="#1B1B1B"/><path d="M27.25 54.5V47H29.3958L31.6875 50.8386L33.9646 47H36.125V54.5H33.8479V49.9528H34.2128L32.2714 53.2746H31.1036L29.1622 49.9528H29.5271V54.5H27.25Z" fill="#1B1B1B"/><path d="M20.5 54.5V47H26.5V49.0226H23.0797V54.5H20.5Z" fill="#1B1B1B"/><path d="M38.0771 20.8614C37.0506 13.0646 29.8977 7.58715 22.0854 8.61565C14.2732 9.64415 8.82191 16.781 9.84838 24.5778C10.8417 32.1225 16.2032 38.1733 25.6517 42.2856C26.2433 42.5431 26.9259 42.4457 27.4222 42.033C34.923 35.797 39.0684 28.3915 38.0771 20.8614Z" fill="#0085FF"/><path d="M54.2229 27.7778C55.0794 21.2725 50.4038 15.3011 43.7699 14.4277C37.136 13.5543 31.1084 18.1166 30.252 24.6219C29.4232 30.9169 32.504 36.9599 39.3605 42.3315C39.7898 42.6679 40.3711 42.7381 40.8682 42.5138C48.3811 39.1237 53.3958 34.0605 54.2229 27.7778Z" fill="#FE3B84"/><circle cx="41.9556" cy="26.3972" r="3.2" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M36.3887 15.7683C37.2463 17.299 37.834 19.0147 38.0772 20.8611C38.7677 26.1064 36.9638 31.2901 33.2715 36.0613C30.7504 32.416 29.7324 28.5686 30.252 24.6219C30.7657 20.7204 33.1398 17.5186 36.3887 15.7683Z" fill="#1B1B1B"/></svg></span>
+      <svg class="word" viewBox="0 0 148 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Где мои дети"><path d="M0 16.9488V0H11.8521V3.02914H3.72632V16.9488H0Z"/><path d="M9.51477 20.0741V14.2321H10.9572C11.3899 13.5109 11.7025 12.6775 11.8948 11.7319C12.0871 10.7863 12.1833 9.60029 12.1833 8.17387V4.76008H22.04V14.2321H24.0354V20.0741H20.9822V16.9488H12.5679V20.0741H9.51477ZM14.1546 14.2562H18.6503V7.47669H15.2124V9.06338C15.2124 10.009 15.1163 10.9546 14.9239 11.9002C14.7476 12.8298 14.4912 13.6151 14.1546 14.2562Z"/><path d="M31.6669 17.2132C29.5513 17.2132 27.9005 16.6442 26.7145 15.5063C25.5285 14.3684 24.9355 12.8218 24.9355 10.8664C24.9355 9.60029 25.1839 8.49441 25.6808 7.54881C26.1936 6.6032 26.8988 5.86595 27.7963 5.33706C28.7099 4.79213 29.7757 4.51967 30.9938 4.51967C32.1958 4.51967 33.1975 4.7761 33.9989 5.28897C34.8163 5.80185 35.4253 6.52307 35.826 7.45265C36.2427 8.36619 36.451 9.432 36.451 10.6501V11.4915H27.9165V9.68844H33.8065L33.3979 10.025C33.3979 9.0153 33.1895 8.254 32.7728 7.74113C32.3721 7.21224 31.7871 6.94779 31.0178 6.94779C30.1684 6.94779 29.5113 7.26032 29.0465 7.88538C28.5977 8.51044 28.3733 9.40796 28.3733 10.5779V10.9626C28.3733 12.1486 28.6618 13.0301 29.2388 13.6071C29.8318 14.1841 30.6812 14.4726 31.7871 14.4726C32.4442 14.4726 33.0613 14.3924 33.6383 14.2321C34.2313 14.0558 34.7922 13.7834 35.3211 13.4148L36.3308 15.8188C35.7218 16.2676 35.0166 16.6122 34.2152 16.8526C33.4299 17.093 32.5805 17.2132 31.6669 17.2132Z"/><path d="M44.5922 16.9488V4.76008H47.5973L51.588 11.5396L55.5547 4.76008H58.5598V16.9488H55.3624V8.84701H55.9634L52.4054 14.9774H50.7466L47.1886 8.84701H47.7655V16.9488H44.5922Z"/><path d="M66.9716 17.2132C65.6734 17.2132 64.5434 16.9568 63.5818 16.4439C62.6362 15.915 61.8989 15.1778 61.3701 14.2321C60.8572 13.2865 60.6007 12.1566 60.6007 10.8424C60.6007 9.5442 60.8572 8.42229 61.3701 7.47669C61.8989 6.53108 62.6362 5.80185 63.5818 5.28897C64.5434 4.7761 65.6734 4.51967 66.9716 4.51967C68.2698 4.51967 69.3997 4.7761 70.3613 5.28897C71.3229 5.80185 72.0602 6.53108 72.5731 7.47669C73.102 8.42229 73.3664 9.5442 73.3664 10.8424C73.3664 12.1566 73.102 13.2865 72.5731 14.2321C72.0602 15.1778 71.3229 15.915 70.3613 16.4439C69.3997 16.9568 68.2698 17.2132 66.9716 17.2132ZM66.9716 14.4726C67.805 14.4726 68.4621 14.1761 68.9429 13.583C69.4397 12.99 69.6882 12.0765 69.6882 10.8424C69.6882 9.6083 69.4397 8.70277 68.9429 8.12579C68.4621 7.54881 67.805 7.26032 66.9716 7.26032C66.1381 7.26032 65.473 7.54881 64.9762 8.12579C64.4954 8.70277 64.2549 9.6083 64.2549 10.8424C64.2549 12.0765 64.4954 12.99 64.9762 13.583C65.473 14.1761 66.1381 14.4726 66.9716 14.4726Z"/><path d="M75.3887 16.9488V4.76008H78.6583V13.3186H77.8649L84.3078 4.76008H87.2889V16.9488H84.0194V8.39024H84.8127L78.3457 16.9488H75.3887Z"/><path d="M95.011 20.0741V14.2321H96.4534C96.8862 13.5109 97.1987 12.6775 97.391 11.7319C97.5834 10.7863 97.6795 9.60029 97.6795 8.17387V4.76008H107.536V14.2321H109.532V20.0741H106.478V16.9488H98.0642V20.0741H95.011ZM99.6509 14.2562H104.146V7.47669H100.709V9.06338C100.709 10.009 100.613 10.9546 100.42 11.9002C100.244 12.8298 99.9874 13.6151 99.6509 14.2562Z"/><path d="M117.163 17.2132C115.048 17.2132 113.397 16.6442 112.211 15.5063C111.025 14.3684 110.432 12.8218 110.432 10.8664C110.432 9.60029 110.68 8.49441 111.177 7.54881C111.69 6.6032 112.395 5.86595 113.293 5.33706C114.206 4.79213 115.272 4.51967 116.49 4.51967C117.692 4.51967 118.694 4.7761 119.495 5.28897C120.312 5.80185 120.922 6.52307 121.322 7.45265C121.739 8.36619 121.947 9.432 121.947 10.6501V11.4915H113.413V9.68844H119.303L118.894 10.025C118.894 9.0153 118.686 8.254 118.269 7.74113C117.868 7.21224 117.283 6.94779 116.514 6.94779C115.665 6.94779 115.007 7.26032 114.543 7.88538C114.094 8.51044 113.87 9.40796 113.87 10.5779V10.9626C113.87 12.1486 114.158 13.0301 114.735 13.6071C115.328 14.1841 116.177 14.4726 117.283 14.4726C117.94 14.4726 118.558 14.3924 119.134 14.2321C119.728 14.0558 120.288 13.7834 120.817 13.4148L121.827 15.8188C121.218 16.2676 120.513 16.6122 119.711 16.8526C118.926 17.093 118.077 17.2132 117.163 17.2132Z"/><path d="M126.573 16.9488V7.59689H122.534V4.76008H134.218V7.59689H130.155V16.9488H126.573Z"/><path d="M135.347 16.9488V4.76008H138.617V13.3186H137.824L144.266 4.76008H147.247V16.9488H143.978V8.39024H144.771L138.304 16.9488H135.347Z"/></svg>
+    </a>
+    <span class="media">ГМД-медиа · тест</span>
+  </div>
+</header>
+
+<!-- ================= ИНТРО ================= -->
+<section class="screen active" id="s-intro">
+  <div class="wrap hero">
+    <div class="kicker">Тест для родителей детей 7–12 лет</div>
+    <h1>Пора отпускать?</h1>
+    <p class="lead">Двенадцать вопросов о ребёнке, его маршруте и о вас. Тест разводит два вопроса, которые родители обычно складывают в один: готов ли он идти один – и готовы ли вы его отпустить.</p>
+
+    <div class="invite" id="invite" hidden><span class="chip"><span class="ava" id="inviteAva">А</span><span id="inviteText"></span></span></div>
+    <div class="invite" id="partnerInvite" hidden><span class="chip"><span id="partnerInviteText"></span></span></div>
+
+    <div class="cta">
+      <button class="btn primary block" onclick="goStart()"><span>Начать тест</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <div class="micro">3 минуты · результат сразу · без регистрации</div>
+      <div class="resume" id="resume" hidden>
+        <button class="btn soft" id="resumeBtn" onclick="resumeSaved()"><span>Продолжить</span></button>
+        <button class="btn ghost" onclick="clearSaved()"><span>Начать заново</span></button>
+      </div>
+    </div>
+
+    <!-- виджет приложения -->
+    <div class="widget" aria-hidden="true">
+      <div class="map">
+        <svg viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice">
+          <rect width="360" height="210" fill="#F5F9FF"/>
+          <g fill="#FFFFFF"><rect x="-10" y="20" width="110" height="60" rx="8"/><rect x="118" y="10" width="90" height="70" rx="8"/><rect x="226" y="20" width="150" height="50" rx="8"/><rect x="-10" y="110" width="140" height="56" rx="8"/><rect x="150" y="104" width="76" height="62" rx="8"/><rect x="246" y="100" width="130" height="66" rx="8"/><rect x="-10" y="186" width="380" height="40" rx="8"/></g>
+          <g stroke="#E4EFFA" stroke-width="2" fill="none"><path d="M0 95 H360"/><path d="M110 0 V210"/><path d="M236 0 V210"/></g>
+          <path d="M20 170 C 90 150, 120 110, 180 92" stroke="#0085FF" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>
+          <g transform="translate(20 170)"><circle r="6" fill="#99CEFF"/><circle r="2.5" fill="#065EB1"/></g>
+          <g transform="translate(300 60)"><rect x="-22" y="-12" width="44" height="24" rx="6" fill="#E5F3FF" stroke="#99CEFF"/><text x="0" y="4" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="9" font-weight="700" fill="#065EB1">ШКОЛА</text></g>
+        </svg>
+        <div class="pindot"></div>
+        <div class="pinlabel" id="wPin">Миша · у школы · 8:12</div>
+      </div>
+      <div class="notif">
+        <div class="ic"><svg viewBox="0 0 64 64"><path d="M38.0771 20.8614C37.0506 13.0646 29.8977 7.58715 22.0854 8.61565C14.2732 9.64415 8.82191 16.781 9.84838 24.5778C10.8417 32.1225 16.2032 38.1733 25.6517 42.2856C26.2433 42.5431 26.9259 42.4457 27.4222 42.033C34.923 35.797 39.0684 28.3915 38.0771 20.8614Z" fill="#0085FF"/><path d="M54.2229 27.7778C55.0794 21.2725 50.4038 15.3011 43.7699 14.4277C37.136 13.5543 31.1084 18.1166 30.252 24.6219C29.4232 30.9169 32.504 36.9599 39.3605 42.3315C39.7898 42.6679 40.3711 42.7381 40.8682 42.5138C48.3811 39.1237 53.3958 34.0605 54.2229 27.7778Z" fill="#FE3B84"/><circle cx="41.9556" cy="26.3972" r="3.2" fill="white"/></svg></div>
+        <div><div class="t" id="wNotif">Миша пришёл в школу</div><div class="d">Телефон заряжен на 86%. Можно не звонить</div></div>
+        <div class="tm">8:12</div>
+      </div>
+    </div>
+
+    <div class="what">
+      <h3>Что получите в конце</h3>
+      <ol>
+        <li class="main"><i>1</i><span><span data-days>30</span> дней тарифа «<span data-tariff>Забота+</span>» в приложении «Где мои дети» – бесплатно, по ссылке из результата</span></li>
+        <li><i>2</i><span>Профиль по двум шкалам: готовность ребёнка и ваша тревога – отдельно</span></li>
+        <li><i>3</i><span>План на две недели, договор о прогулке, карточка в рюкзак и три разговора с ребёнком</span></li>
+        <li><i>4</i><span>Пять вопросов для самого ребёнка – сравните его ответы со своими</span></li>
+      </ol>
+    </div>
+
+    <div class="author">
+      <div class="ph">ИФ</div>
+      <div>
+        <div class="n"><span class="ph-name" title="Плейсхолдер – имя эксперта">Имя Фамилия</span></div>
+        <div class="r">детский психолог, эксперт ГМД-медиа</div>
+      </div>
+    </div>
+    <div class="voice" onclick="playVoice()" role="button" tabindex="0">
+      <div class="play off" id="voicePlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <div>
+        <div class="l">Зачем этот тест – голосом психолога</div>
+        <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="s" id="voiceSub">0:40 · запись появится после разговора с психологом</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tint">
+    <div class="wrap how">
+      <h2>Как устроен тест</h2>
+      <div class="blocks">
+        <div class="b"><div class="n">6</div><div class="l">Ребёнок</div><div class="s">навыки на улице</div></div>
+        <div class="b"><div class="n">1</div><div class="l">Маршрут</div><div class="s">соберёте сами</div></div>
+        <div class="b"><div class="n">3</div><div class="l">Вы</div><div class="s">как переживаете</div></div>
+      </div>
+      <p class="note">Отвечайте так, как есть сейчас. Результат считается по двум шкалам, поэтому «натянуть» его не получится – и не нужно.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= СТАРТ: ПРО КОГО ================= -->
+<section class="screen" id="s-start">
+  <div class="wrap start">
+    <div class="kicker">Шаг 1 из 11</div>
+    <h2>Про кого тест?</h2>
+    <p class="lead">Вопросы будут про вашего ребёнка по имени – так на них проще отвечать честно.</p>
+    <div class="field">
+      <label for="stName">Как зовут</label>
+      <input id="stName" placeholder="Миша" maxlength="20" autocomplete="off" autocapitalize="words">
+    </div>
+    <div class="field">
+      <label>Сын или дочь</label>
+      <div class="seg" id="stGender">
+        <button data-g="m" class="on" onclick="setGender('m')">Сын</button>
+        <button data-g="f" onclick="setGender('f')">Дочь</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Сколько лет</label>
+      <div class="ages" id="stAge"></div>
+    </div>
+    <button class="btn primary block" id="stNext" onclick="submitStart()"><span>Дальше</span></button>
+    <div class="priv">Имя остаётся на вашем телефоне – мы его никуда не отправляем</div>
+  </div>
+</section>
+
+<!-- ================= ТЕСТ ================= -->
+<section class="screen" id="s-quiz">
+  <div class="wrap quiz">
+    <div class="progress">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="num" id="pnum">2 из 11</div>
+    </div>
+
+    <div class="qcard" id="qcard">
+      <div class="qtag" id="qblock">Ребёнок</div>
+      <h2 id="qtext">…</h2>
+      <div class="hint" id="qhint"></div>
+      <div class="opts" id="opts"></div>
+      <div class="qnav">
+        <button class="back" onclick="prevStep()"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Назад</button>
+        <span class="skip" id="qcount"></span>
+      </div>
+    </div>
+
+    <div class="qcard route" id="rcard" hidden>
+      <div class="qtag">Маршрут</div>
+      <h2 id="rTitleQ">Маршрут Миши: дом → школа</h2>
+      <div class="hint" id="rHintQ">Соберите дорогу, которой он ходит чаще всего. Карта схематичная – важны не метры, а то, что на пути.</div>
+      <div class="mapbox" id="mapQ"></div>
+      <div class="rctrl">
+        <div>
+          <div class="lbl">Сколько идти</div>
+          <div class="chips" id="rDist"></div>
+        </div>
+        <div>
+          <div class="lbl">Что есть на пути <span style="font-weight:500;color:var(--gray-2)">можно несколько</span></div>
+          <div class="chips" id="rObst"></div>
+        </div>
+        <div>
+          <div class="lbl">Во сколько возвращается осенью <b id="rTimeV">17:30</b></div>
+          <input type="range" class="range" id="rTime" min="13" max="19" step="0.5" value="17.5" oninput="setTime(this.value)">
+          <div class="rnote" id="rNote"></div>
+        </div>
+      </div>
+      <button class="btn primary block next" id="rNext" onclick="submitRoute()" disabled><span>Дальше – три вопроса о вас</span></button>
+      <div class="qnav"><button class="back" onclick="prevStep()"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Назад</button><span class="skip">о маршруте</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= РЕЗУЛЬТАТ ================= -->
+<section class="screen" id="s-result">
+  <div class="res-head">
+    <div class="wrap">
+      <div class="kicker">Ваш результат</div>
+      <h1 id="rTitle">…</h1>
+      <p class="lead" id="rLead">…</p>
+      <div class="scales">
+        <div class="scale">
+          <div class="row"><span class="l" id="sChildL">Готовность ребёнка</span><span class="v" id="sChildV">—</span></div>
+          <div class="track"><i id="sChild"></i></div>
+          <div class="legend"><span>пока рано</span><span>справляется</span></div>
+        </div>
+        <div class="scale anx">
+          <div class="row"><span class="l">Ваша тревога</span><span class="v" id="sAnxV">—</span></div>
+          <div class="track"><i id="sAnx"></i></div>
+          <div class="legend"><span>спокойно</span><span>высокая</span></div>
+        </div>
+      </div>
+      <div class="resmap">
+        <div class="mapbox" id="mapR"></div>
+        <div class="cap" id="mapCap"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap psy">
+    <div class="author">
+      <div class="ph">ИФ</div>
+      <div><div class="n"><span class="ph-name" title="Плейсхолдер – имя эксперта">Имя Фамилия</span></div><div class="r">детский психолог, эксперт ГМД-медиа</div></div>
+    </div>
+    <div id="rText"></div>
+  </div>
+
+  <div class="wrap checks">
+    <div class="check" id="kidBlock">
+      <div class="k">Проверка вдвоём</div>
+      <h3 id="kidH">Спросите самого Мишу</h3>
+      <p id="kidP">Пять тех же ситуаций – вопросы для ребёнка, крупно и на «ты». Потом сравним: где вы угадали, а где он ответил иначе.</p>
+      <button class="btn primary block" id="kidBtn" onclick="startKid()"><span>Дать телефон Мише</span></button>
+      <div id="kidCmp" hidden></div>
+    </div>
+    <div class="check" id="partnerBlock">
+      <div class="k">Второй родитель</div>
+      <h3>Сравните с папой или мамой</h3>
+      <p id="partnerP">Отправьте ссылку – второй родитель пройдёт те же вопросы, и вы увидите, одинаково ли оцениваете ребёнка и у кого тревога выше.</p>
+      <button class="btn soft block" onclick="sharePartner()"><span>Отправить второму родителю</span></button>
+      <div id="partnerCmp" hidden></div>
+    </div>
+  </div>
+
+  <div class="wrap kit">
+    <h2>Ваш набор</h2>
+    <p class="sub">Пять вещей под ваш результат. Первая – в приложении, остальные открываются здесь.</p>
+    <div class="items">
+      <div class="item main" id="itemTariff">
+        <div class="head">
+          <div class="num">1</div>
+          <div><div class="ttl"><span data-days>30</span> дней тарифа «<span data-tariff>Забота+</span>» – бесплатно</div><div class="dsc">Приложение «Где мои дети» на ваш телефон и телефон ребёнка</div></div>
+          <div></div>
+        </div>
+        <div class="body">
+          <div class="tag">Бонус за тест</div>
+          <div class="demo">
+            <div class="dl">Нажмите – так это выглядит на вашем телефоне. <b id="demoName"></b></div>
+            <div class="dbtns" id="demoBtns"></div>
+          </div>
+          <a class="btn white block" id="ctaMain" href="#" target="_blank" rel="noopener"><span>Установить и забрать <span data-days>30</span> дней</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          </a>
+          <div class="promo"><div><div class="pl">Код для активации в приложении</div><div class="pc" id="promoCode">ГМДМЕДИА</div></div><button onclick="copyPromo()">Скопировать</button></div>
+          <div class="fine">Тариф активируется в приложении после установки. Через <span data-days>30</span> дней подписка продлевается по цене тарифа, отменить можно в любой момент в настройках – напоминание придёт за три дня до списания.</div>
+        </div>
+      </div>
+
+      <details class="item" id="itemPlan">
+        <summary class="head"><div class="num">2</div><div><div class="ttl">План на две недели</div><div class="dsc" id="planDsc"></div></div><div class="arrow"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></summary>
+        <div class="body">
+          <div class="stages" id="rPlan"></div>
+          <div class="actions"><button class="btn soft" onclick="sharePlan()">Отправить себе в Telegram</button><button class="btn ghost" onclick="copyPlan()">Скопировать текст</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="itemContract">
+        <summary class="head"><div class="num">3</div><div><div class="ttl">Договор о прогулке</div><div class="dsc">Семь договорённостей. Подписывают оба</div></div><div class="arrow"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></summary>
+        <div class="body">
+          <div class="contract">
+            <h3>Договор о прогулке</h3>
+            <div class="who" id="cWho">между ребёнком и родителями</div>
+            <ol id="cList"></ol>
+            <div class="signs">
+              <div><span class="line hand" id="cSignKid"></span>ребёнок</div>
+              <div><span class="line hand" id="cSignDate"></span>родитель · дата</div>
+            </div>
+          </div>
+          <div class="actions"><button class="btn soft" onclick="shareContract()">Отправить себе в Telegram</button><button class="btn ghost" onclick="copyContract()">Скопировать текст</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="itemCard">
+        <summary class="head"><div class="num">4</div><div><div class="ttl" id="cardTtl">Карточка «Если я потерялся»</div><div class="dsc">В рюкзак и на экран блокировки. Имя уже на месте</div></div><div class="arrow"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></summary>
+        <div class="body">
+          <div class="gen">
+            <label>Имя ребёнка<input id="gName" placeholder="Миша" maxlength="24" autocomplete="off"></label>
+            <label>Телефон мамы или папы<input id="gPhone" placeholder="+7 900 000-00-00" inputmode="tel" maxlength="20" autocomplete="off"></label>
+            <label>Адрес (необязательно)<input id="gAddr" placeholder="ул. Ленина, 10, кв. 5" maxlength="60" autocomplete="off"></label>
+          </div>
+          <div class="preview">
+            <div class="pcard" id="pcard">
+              <div class="k" id="pK">Если я потерялся</div>
+              <div class="n" id="pName">Миша</div>
+              <div class="f">Позвоните маме или папе</div>
+              <div class="v" id="pPhone">+7 900 000-00-00</div>
+              <div class="f" id="pAddrL">Я живу</div>
+              <div class="v" id="pAddr">ул. Ленина, 10, кв. 5</div>
+              <div class="foot" id="pFoot">Если телефон сел – я подойду к охраннику, продавцу или маме с ребёнком и попрошу позвонить.</div>
+              <div class="lg"><svg viewBox="0 0 64 64"><path d="M38.0771 20.8614C37.0506 13.0646 29.8977 7.58715 22.0854 8.61565C14.2732 9.64415 8.82191 16.781 9.84838 24.5778C10.8417 32.1225 16.2032 38.1733 25.6517 42.2856C26.2433 42.5431 26.9259 42.4457 27.4222 42.033C34.923 35.797 39.0684 28.3915 38.0771 20.8614Z" fill="#0085FF"/><path d="M54.2229 27.7778C55.0794 21.2725 50.4038 15.3011 43.7699 14.4277C37.136 13.5543 31.1084 18.1166 30.252 24.6219C29.4232 30.9169 32.504 36.9599 39.3605 42.3315C39.7898 42.6679 40.3711 42.7381 40.8682 42.5138C48.3811 39.1237 53.3958 34.0605 54.2229 27.7778Z" fill="#FE3B84"/><circle cx="41.9556" cy="26.3972" r="3.2" fill="white"/></svg>Где мои дети · ГМД-медиа</div>
+            </div>
+          </div>
+          <div class="actions"><button class="btn soft" onclick="downloadCard('card')">Скачать карточку</button><button class="btn ghost" onclick="downloadCard('wall')">Обои на экран блокировки</button></div>
+        </div>
+      </details>
+
+      <details class="item" id="itemTalks">
+        <summary class="head"><div class="num">5</div><div><div class="ttl">Три разговора</div><div class="dsc" id="talksDsc">О незнакомцах, о звонках и о севшем телефоне. По дороге, без «садись, поговорим»</div></div><div class="arrow"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></summary>
+        <div class="body" id="rTalks"></div>
+      </details>
+    </div>
+  </div>
+
+  <div class="wrap final">
+    <div class="card">
+      <h3>С чего начать сегодня</h3>
+      <p id="rToday">…</p>
+      <a class="btn primary block" id="ctaBottom" href="#" target="_blank" rel="noopener"><span>Установить «Где мои дети» – <span data-days>30</span> дней бесплатно</span></a>
+    </div>
+    <a class="restart" href="#" onclick="return restart()">Пройти тест заново</a>
+  </div>
+  <div class="pad-sticky"></div>
+</section>
+
+<!-- ================= ДЕТСКАЯ ВЕРСИЯ ================= -->
+<section class="screen" id="s-kid">
+  <div class="wrap kid">
+    <div id="kidHand">
+      <div class="handoff">
+        <div class="kicker">Для ребёнка</div>
+        <div class="big" id="khBig">Передайте телефон Мише</div>
+        <p id="khP">Пять коротких вопросов. Отвечать будет он сам – без подсказок, это важно для сравнения.</p>
+        <button class="btn primary" onclick="kidBegin()"><span>Телефон у ребёнка – начинаем</span></button>
+      </div>
+    </div>
+    <div id="kidQuiz" hidden>
+      <div class="progress"><div class="bar"><i id="kbar"></i></div><div class="num" id="kpnum">1 из 5</div></div>
+      <div class="kicker" id="kHello"></div>
+      <h2 class="kq" id="kq">…</h2>
+      <div class="opts" id="kopts"></div>
+      <div class="qnav"><button class="back" id="kback" onclick="kidPrev()"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg> Назад</button><span class="skip">отвечает ребёнок</span></div>
+    </div>
+    <div id="kidDone" hidden>
+      <div class="done">
+        <div class="big" id="kdBig">Спасибо, Миша!</div>
+        <p id="kdP">Ты ответил на все вопросы. Теперь верни телефон маме или папе – дальше для них.</p>
+        <button class="btn primary" style="margin-top:18px" onclick="kidFinish()"><span>Телефон снова у родителя</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row"><span>ГМД-медиа · «Где мои дети»</span><span><a href="#">О проекте</a> · <a href="#">Политика конфиденциальности</a></span></div>
+    <p>Тест носит информационный характер и не заменяет консультацию специалиста. Мы не собираем имена, телефоны и адреса: всё, что вы вводите, остаётся на вашем устройстве. Ссылка для второго родителя содержит только ваши ответы, без контактов.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><div class="wrap"><a class="btn primary" id="ctaSticky" href="#" target="_blank" rel="noopener"><span>Забрать <span data-days>30</span> дней «<span data-tariff>Забота+</span>»</span></a></div></div>
+<div class="push" id="push" onclick="hidePush()">
+  <div class="ic"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#F5F9FF"/><path d="M38.0771 20.8614C37.0506 13.0646 29.8977 7.58715 22.0854 8.61565C14.2732 9.64415 8.82191 16.781 9.84838 24.5778C10.8417 32.1225 16.2032 38.1733 25.6517 42.2856C26.2433 42.5431 26.9259 42.4457 27.4222 42.033C34.923 35.797 39.0684 28.3915 38.0771 20.8614Z" fill="#0085FF"/><path d="M54.2229 27.7778C55.0794 21.2725 50.4038 15.3011 43.7699 14.4277C37.136 13.5543 31.1084 18.1166 30.252 24.6219C29.4232 30.9169 32.504 36.9599 39.3605 42.3315C39.7898 42.6679 40.3711 42.7381 40.8682 42.5138C48.3811 39.1237 53.3958 34.0605 54.2229 27.7778Z" fill="#FE3B84"/><circle cx="41.9556" cy="26.3972" r="3.2" fill="white"/></svg></div>
+  <div><div class="hd"><span class="app">ГДЕ МОИ ДЕТИ</span><span class="tm">сейчас</span></div><div class="t" id="pushT"></div><div class="b" id="pushB"></div></div>
+</div>
+<div class="toast" id="toast">Скопировано</div>
+
+<script>
+/* ============================================================
+   Настройки – всё, что меняет клиент
+   ============================================================ */
+const CONFIG = {
+  tariff: 'Забота+',
+  days: 30,
+  onelink: 'https://gdemoideti.onelink.me/BfYh/XXXXXXXX',   // OneLink кампании – заменить
+  campaign: 'landing_otpuskat',
+  defaultPromo: 'ГМДМЕДИА',
+  voiceSrc: '',                                              // mp3 голосового психолога, когда запишем
+  shareUrl: (location.origin && location.origin !== 'null') ? location.href.split('#')[0] : 'https://gmd.live/otpuskat'
+};
+const params = new URLSearchParams(location.search);
+const blogger = (params.get('b') || params.get('af_ad') || '').replace(/[^a-zA-Z0-9_.\-]/g,'').slice(0,32);
+const promo = blogger ? blogger.toUpperCase().replace(/[._\-]/g,'') : CONFIG.defaultPromo;
+function buildLink(profileKey){
+  const u = new URL(CONFIG.onelink);
+  u.searchParams.set('c', CONFIG.campaign);
+  if (blogger) u.searchParams.set('af_ad', blogger);
+  u.searchParams.set('af_sub1', profileKey || 'none');
+  u.searchParams.set('deep_link_value', 'promo');
+  u.searchParams.set('deep_link_sub1', promo);
+  return u.toString();
+}
+function track(name, data){
+  (window.dataLayer = window.dataLayer || []).push(Object.assign({event:name, blogger, promo}, data||{}));
+  if (window.ym && window.YM_ID) ym(window.YM_ID, 'reachGoal', name, data||{});
+}
+const $ = s => document.querySelector(s);
+
+/* ============================================================
+   Состояние
+   ============================================================ */
+const S = { name:'', g:'m', age:9, answers:new Array(9).fill(null), route:{dist:null, obst:[], time:17.5}, kid:new Array(5).fill(null), partner:null };
+let step = 0;            // 0..5 вопросы о ребёнке, 6 маршрут, 7..9 о вас
+let kstep = 0;
+let currentProfile = null;
+const SAVE_KEY = 'otpuskat_v2';
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify({S:{...S, partner:undefined}, step})); }catch(e){} }
+function loadSaved(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)||'null'); }catch(e){ return null; } }
+function clearSaved(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} $('#resume').hidden = true; }
+
+/* ============================================================
+   Персонализация: склонение имени и формы по полу
+   ============================================================ */
+function decl(name, c){
+  const n = name || 'Миша'; const sib = /[жшчщц]$/i;
+  if (/[ая]$/i.test(n)){
+    const stem = n.slice(0,-1), soft = /я$/i.test(n), iya = /ия$/i.test(n);
+    if (c==='vin') return stem + (soft?'ю':'у');
+    if (c==='rod') return iya ? stem+'и' : stem + ((soft || /[гкхжшчщ]$/i.test(stem)) ? 'и' : 'ы');
+    if (c==='dat') return iya ? stem+'и' : stem + 'е';
+    if (c==='tv')  return stem + ((soft || sib.test(stem)) ? 'ей' : 'ой');
+  }
+  if (S.g === 'm'){
+    if (/[йь]$/i.test(n)){ const s = n.slice(0,-1); return (c==='vin'||c==='rod') ? s+'я' : c==='dat' ? s+'ю' : s+'ем'; }
+    if (/[бвгдзклмнпрстфхцчшщ]$/i.test(n)) return (c==='vin'||c==='rod') ? n+'а' : c==='dat' ? n+'у' : n + (sib.test(n)?'ем':'ом');
+  }
+  return n;
+}
+const FORMS = {
+  m:{он:'он',его:'его',ему:'ему',него:'него',ним:'ним',нём:'нём',сам:'сам',самого:'самого',готов:'готов',пошёл:'пошёл',пришёл:'пришёл',ушёл:'ушёл',вышел:'вышел',ответил:'ответил',один:'один',сын:'сын',делал:'делал',заигрался:'заигрался',услышал:'услышал',дошёл:'дошёл',остановился:'остановился',забыл:'забыл',сказал:'сказал',потерялся:'потерялся',должен:'должен',знал:'знал',смог:'смог',мал:'мал',маленький:'маленький',позвонил:'позвонил'},
+  f:{он:'она',его:'её',ему:'ей',него:'неё',ним:'ней',нём:'ней',сам:'сама',самого:'саму',готов:'готова',пошёл:'пошла',пришёл:'пришла',ушёл:'ушла',вышел:'вышла',ответил:'ответила',один:'одна',сын:'дочь',делал:'делала',заигрался:'заигралась',услышал:'услышала',дошёл:'дошла',остановился:'остановилась',забыл:'забыла',сказал:'сказала',потерялся:'потерялась',должен:'должна',знал:'знала',смог:'смогла',мал:'мала',маленький:'маленькая',позвонил:'позвонила'}
+};
+function T(str, ctx){
+  const c = ctx || S; const f = FORMS[c.g || 'm']; const name = c.name || 'Миша';
+  return str.replace(/\{([A-Za-zА-Яа-яЁё_0-9]+)\}/g, (m, k) => {
+    if (k==='N') return name; if (k==='N_vin') return decl(name,'vin'); if (k==='N_rod') return decl(name,'rod'); if (k==='N_dat') return decl(name,'dat'); if (k==='N_tv') return decl(name,'tv');
+    if (k==='age') return c.age;
+    const low = k.toLowerCase(); let v = f[low];
+    if (v == null) return m;
+    if (k[0] !== low[0]) v = v[0].toUpperCase() + v.slice(1);
+    return v;
+  });
+}
+
+/* ============================================================
+   Вопросы (9) + маршрут. Баллы: child 2 = навык есть; parent 2 = тревожно
+   ============================================================ */
+const QUESTIONS = [
+  { block:'child', label:'Ребёнок', text:'Если спросить {N_vin} прямо сейчас – назовёт ваш номер телефона и домашний адрес по памяти?',
+    opts:[['Да, и адрес, и номер',2],['Что-то одно или с подсказкой',1],['Нет, всё записано в телефоне',0]] },
+  { block:'child', label:'Ребёнок', text:'Как {он} переходит дорогу, когда думает, что вы не смотрите?',
+    opts:[['По светофору или зебре, смотрит по сторонам',2],['В целом по правилам, но может отвлечься',1],['Так же, как идёт – не глядя',0]] },
+  { block:'child', label:'Ребёнок', text:'Подходит незнакомый взрослый: «Мама попросила тебя забрать, пойдём». Что {он} сделает?', hint:'Представьте конкретно – у школы, после уроков.',
+    opts:[['Никуда не пойдёт и позвонит вам',2],['Растеряется, но, скорее всего, не пойдёт',1],['Не знаю, мы об этом не говорили',0]] },
+  { block:'child', label:'Ребёнок', text:'Телефон сел на улице. {Он} знает, к кому подойти?',
+    opts:[['Да: охранник, продавец, женщина с ребёнком',2],['Что-нибудь придумает',1],['Растеряется и будет ждать',0]] },
+  { block:'child', label:'Ребёнок', text:c => c.age <= 9 ? 'Друзья позвали не во двор, а в парк за два квартала. {N} предупредит вас?' : 'Друзья позвали не во двор, а в торговый центр на другом конце района. {N} предупредит вас?',
+    opts:[['Напишет до того, как пойдёт',2],['Вспомнит уже оттуда',1],['Расскажет вечером, если спросить',0]] },
+  { block:'child', label:'Ребёнок', text:'Компания зовёт туда, куда нельзя. {N} сможет сказать «нет» и уйти?',
+    opts:[['Да, {он} так уже {делал}',2],['Скорее да, если рядом будет кто-то ещё',1],['{Ему} трудно отказывать',0]] },
+  { block:'parent', label:'Вы', text:'{N} не берёт трубку десять минут. Что с вами происходит?',
+    opts:[['Жду: наверное, {заигрался}',0],['Набираю ещё раз и начинаю перебирать варианты',1],['Собираюсь и иду искать',2]] },
+  { block:'parent', label:'Вы', text:'Сколько раз вы звоните {ему} за одну прогулку?',
+    opts:[['Один раз или ни одного – договорились о времени',0],['Два-три',1],['Пока не ответит',2]] },
+  { block:'parent', label:'Вы', text:'Договорённости о времени возвращения и о беззвуке у вас…',
+    opts:[['Есть и работают',0],['Вроде есть, но каждый раз заново',1],['«Ну {он} же знает»',2]] }
+];
+const ROUTE_STEP = 6, TOTAL_STEPS = 11;
+const DIST = [['до 10 минут',0],['10–20 минут',1],['дальше или с транспортом',2]];
+const OBST = [['пустырь или гаражи','П'],['стройка','С'],['дорога без светофора','Д'],['остановка, транспорт','Т']];
+
+/* Детская версия – зеркало вопросов 1, 3, 4, 5, 6 */
+const KID = [
+  { p:0, s:'Номер мамы или папы', text:'Ты знаешь наизусть номер телефона мамы или папы?', opts:[['Да, могу набрать прямо сейчас',2],['Помню, но не до конца',1],['Нет, он записан в телефоне',0]] },
+  { p:2, s:'Незнакомый взрослый', text:'К тебе подходит незнакомая тётя: «Мама попросила тебя забрать, пойдём». Что сделаешь?', opts:[['Никуда не пойду и позвоню маме',2],['Спрошу, откуда она знает маму',1],['Пойду, если она знает, как меня зовут',0]] },
+  { p:3, s:'Сел телефон', text:'Телефон сел, ты {один} на улице. Что сделаешь?', opts:[['Подойду к охраннику, продавцу или маме с ребёнком',2],['Пойду домой {сам}',1],['Буду ждать, пока кто-нибудь придёт',0]] },
+  { p:4, s:'Изменились планы', text:'Друзья зовут не во двор, а подальше – в парк. Что сделаешь?', opts:[['Напишу маме до того, как пойду',2],['Напишу, когда уже буду там',1],['Расскажу вечером',0]] },
+  { p:5, s:'Сказать «нет»', text:'Ребята зовут туда, куда тебе нельзя. Сможешь сказать «нет» и уйти?', opts:[['Да, я так уже {делал}',2],['Наверное, если кто-то ещё откажется',1],['Трудно – не хочу быть белой вороной',0]] }
+];
+
+/* ============================================================
+   Профили
+   ============================================================ */
+const ICONS = {
+  bell:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>',
+  zone:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>',
+  route:'<svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8 17h6a4 4 0 0 0 0-8H9"/></svg>',
+  battery:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4M6 10v4"/></svg>',
+  watch:'<svg viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3M12 10v3h2"/></svg>'
+};
+const PROFILES = {
+  p1:{ key:'p1', title:'{N} {готов}. Вы – ещё нет',
+    lead:'{N} справляется с ситуациями, которые вы {ему} задали. Тревога при этом высокая – это ваша тема, и с ней можно работать отдельно от {него}.',
+    text:[
+      'Вы ответили за {N_vin} уверенно: знает номер, не пойдёт с чужим, предупредит. Для {age} лет это редкий результат – такие навыки появляются только там, где с ребёнком много разговаривали. Это сделали вы.',
+      'Тревога на этом фоне – нормальная реакция родителя, который привык держать всё под рукой. От слов «успокойся» она не проходит. Она уходит, когда у неё появляется система: договорённости, которые {N} соблюдает, и способ убедиться, что всё хорошо, не набирая {его} десять раз подряд.',
+      'Поэтому ваш план – о вас. Две недели, в которые вы постепенно отходите на шаг, а правила и приложение делают работу, которую сейчас делают ваши звонки.'],
+    planDsc:'О вас: как отойти на шаг за четырнадцать дней',
+    plan:[['1–3','Договор','Подпишите договор о прогулке вдвоём. Установите приложение и покажите {N_dat} громкий сигнал – пусть знает, что это замена вашим звонкам. Для вас правило одно: <b>один звонок за прогулку</b>.'],
+          ['4–7','Короткий маршрут','{N} идёт в школу {один}. Вы не звоните – ждёте уведомление «{пришёл}». Вечером спрашиваете не «всё нормально?», а что было по дороге.'],
+          ['8–10','Прогулка без вас','Двор, время возвращения в договоре. Если не отвечает – один громкий сигнал и пауза в пять минут, прежде чем набрать снова.'],
+          ['11–14','Полный маршрут','Школа – секция – дом. Один раз посмотрите историю маршрута вместе с {ним}: детям интересно увидеть свой день на карте, а вам – что {он} {пошёл} так, как договаривались.']],
+    today:'Подпишите договор сегодня вечером и установите приложение на оба телефона. Завтра утром – первый день без звонка по дороге в школу.' },
+  p2:{ key:'p2', title:'Готовы оба',
+    lead:'{N} {готов}, вы спокойны. Осталось оформить то, что уже работает, – чтобы оно не ломалось на первом «мы пошли в другое место».',
+    text:[
+      'По ответам видно: вы уже отпускаете и делаете это разумно. Договорённости есть, звонков мало, {N} знает, что делать в типичных ситуациях. На эту стадию большинство семей выходит к двенадцати-тринадцати годам.',
+      'Слабое место таких семей – непредвиденное. Друзья пошли в другое место, сел телефон, задержалась секция. {N} при этом ничего не нарушает, {он} просто попадает в ситуацию, о которой вы не договаривались.',
+      'Ваш план короткий: закрыть эти три ситуации договором и страховкой, которая срабатывает сама. И карточка в рюкзак – для случая, который, скорее всего, не наступит.'],
+    planDsc:'Три непредвиденные ситуации и страховка под них',
+    plan:[['1–3','Три ситуации','Проговорите с {N_tv} вслух: изменились планы, сел телефон, задержалась секция. На каждую – одно действие. Запишите в договор, пункты 4 и 6.'],
+          ['4–7','Карточка','Сделайте карточку «Если я {потерялся}». Одну – в рюкзак, вторую – на экран блокировки {его} телефона.'],
+          ['8–10','Страховка','Включите уведомление о заряде и геозоны «школа» и «секция». Пока всё идёт по плану, это работает молча.'],
+          ['11–14','Проверка','Смоделируйте одну ситуацию: «позвони мне с чужого телефона». Для {N_rod} это игра, для вас – уверенность, что схема работает.']],
+    today:'Сделайте карточку прямо сейчас – это две минуты. Приложение поставьте вечером, когда {N} рядом: настройка геозон занимает пять минут вдвоём.' },
+  p3:{ key:'p3', title:'Рано, но пора готовить',
+    lead:'Часть навыков у {N_rod} уже есть, части пока нет. Две недели тренировок рядом с вами закрывают большую часть пробелов.',
+    text:[
+      'Посмотрите, где не хватило баллов. Чаще всего это разговор о незнакомцах и правило «предупреди до того, как пошёл». Оба навыка тренируются за несколько дней, если делать это в игре по дороге.',
+      'Пока {он} учится, вы идёте рядом – сначала буквально, потом на расстоянии. Это самый спокойный способ отпустить: {N} пробует, вы видите, как {он} справляется, и решение «можно одному» принимаете на фактах, которые видели своими глазами.',
+      'Приложение в этом плане – ваши глаза на этапе, когда вы отстаёте на полквартала: видно, {дошёл} ли {он} до поворота и {остановился} ли там, где договорились.'],
+    planDsc:'Тренировки рядом с вами – от маршрута вслух до первого отрезка одному',
+    plan:[['1–3','Разговоры','Три разговора из набора – по одному в день, по дороге. Без «садись, поговорим».'],
+          ['4–7','Маршрут вслух','Идёте вместе, {N} ведёт и комментирует: где перейти, к кому подойти, где подождать. Вы молчите и не поправляете, пока {он} не закончит.'],
+          ['8–10','Полквартала','{N} впереди, вы на расстоянии. В приложении видно, {дошёл} ли до поворота и {остановился} ли там, где договорились.'],
+          ['11–14','Первый отрезок одному','Последние двести метров до подъезда – {сам}. Вы ждёте уведомление «{пришёл}» и не звоните.']],
+    today:'Сегодня – первый разговор из набора, тот, что про незнакомцев. По дороге, пять минут. Приложение понадобится к четвёртому дню.' },
+  p4:{ key:'p4', title:'Пока нет – и это нормально',
+    lead:'По ответам сейчас рано – из-за возраста, маршрута или того и другого. Вы ответили честно и не стали натягивать результат: это уже половина дела.',
+    text:[
+      '{ageNote}',
+      'Если дело в маршруте – длинном, тёмном, с пустырём, – его можно поменять. Другой вход в школу, попутчик из класса, секция ближе к дому. Иногда это решает вопрос быстрее любых тренировок.',
+      'План на две недели у вас подготовительный: карточка, разговоры, маршрут вдвоём. Если {N} пока {мал}, вместо телефона подойдут детские часы – с ними первые шаги начинают раньше, и приложение работает с ними так же.'],
+    planDsc:'Подготовка: номер наизусть, маршрут вдвоём, люди, к которым можно подойти',
+    plan:[['1–3','Карточка и номер','Выучите с {N_tv} ваш номер – считалкой или песенкой. Сделайте карточку и положите в рюкзак.'],
+          ['4–7','Маршрут','Пройдите дорогу до школы вдвоём трижды, в разные дни. Отметьте, что можно поменять: вход, попутчика, время.'],
+          ['8–10','К кому подойти','Игра на прогулке: «покажи, к кому ты подойдёшь, если потеряешься». Пусть покажет на реальных людей.'],
+          ['11–14','Пробуем снова','Вернитесь к тесту через месяц-два. Если {N} {маленький} – посмотрите часы: с ними можно начать раньше.']],
+    today:'Сделайте карточку и выучите номер – сегодня. Остальное подождёт до выходных, когда можно пройти маршрут вдвоём без спешки.' }
+};
+const FEATURES = {
+  p1:[['bell','Громкий сигнал','Один сигнал вместо десяти звонков. Срабатывает, даже если телефон {N_rod} на беззвуке'],['zone','Уведомление «{пришёл} в школу»','Вы узнаёте сами, без звонка – и у {него} нет ощущения проверки'],['pin','Геозона «двор»','Если {ушёл} дальше, чем договорились, вы узнаете первой']],
+  p2:[['route','История маршрута','Если планы изменились – видно, где {он} был, без допроса вечером'],['battery','Уведомление о заряде','Вы узнаёте, что телефон садится, раньше, чем {он}'],['bell','Громкий сигнал','На случай, когда {он} всё-таки не слышит']],
+  p3:[['pin','Где {он} сейчас','Видно, {дошёл} ли до поворота, пока вы отстаёте на полквартала'],['bell','Громкий сигнал','Дозваться, если {ушёл} дальше, чем договорились'],['zone','Уведомление «{пришёл}»','Первые самостоятельные двести метров до подъезда']],
+  p4:[['watch','Детские GPS-часы','Местоположение и звонок без смартфона – для первых маршрутов'],['zone','Геозона «школа»','Для первых выходов с попутчиком из класса'],['bell','Громкий сигнал','Дозваться во дворе, когда {N} {заигрался}']]
+};
+
+const TALKS = [
+  { id:'stranger', when:'По дороге, 5 минут', title:'О незнакомцах – без страха',
+    lines:[['Вы','Представь: подходит тётя и говорит «мама попросила тебя забрать». Что ты сделаешь?'],['{N}','…'],['Вы','Правильно – никуда не идёшь. Даже если она знает, как тебя зовут. Взрослые не передают поручения от мамы через чужих детей. Если мне нужно будет, чтобы тебя кто-то забрал, он скажет наше слово.'],['Вы','Слово – [пароль]. Кто его не знает – с тем не идёшь. Договорились?']],
+    dont:'<b>Чего не говорить:</b> «тебя украдут». Испуганный ребёнок замирает, а нам нужно, чтобы {он} {ушёл} и {позвонил}.' },
+  { id:'calls', when:'Дома, спокойный вечер', title:'Почему я звоню',
+    lines:[['Вы','Когда я звоню, а ты не отвечаешь, у меня внутри всё сжимается. Это моё, и я хочу, чтобы ты {знал} об этом.'],['{N}','…'],['Вы','Давай договоримся так: ты пишешь, когда {пришёл}, а я звоню один раз за прогулку. Если не слышишь – будет громкий сигнал. {Ответил} – и я спокойна.'],['{N}','…'],['Вы','Тогда записываем это в договор. Пункты два и пять.']],
+    dont:'<b>Чего не говорить:</b> «ты {должен} отвечать». Договорённость держится дольше требования.' },
+  { id:'battery', when:'На прогулке, игра', title:'Телефон сел',
+    lines:[['Вы','Телефон сел, ты {один}. Что делаешь?'],['{N}','…'],['Вы','Идёшь туда, где люди: магазин, аптека, охранник в школе. Говоришь: «Можно позвонить маме, у меня сел телефон». Номер у тебя на карточке.'],['Вы','Давай потренируемся: позвони мне сейчас с моего телефона, как будто он чужой.']],
+    dont:'<b>Чего не говорить:</b> «как ты {смог} не зарядить». Про зарядку – отдельно, в спокойный момент.' }
+];
+const CONTRACT = [
+  ['Возвращаюсь домой в <span class="blank"></span>. Если опаздываю – пишу заранее, до того как спросили.', null],
+  ['Мама или папа звонят один раз. Если я не {услышал} – придёт громкий сигнал, и я сразу отвечаю.', 'громкий сигнал, работает на беззвуке'],
+  ['На улице телефон со звуком. Беззвук выключаю, когда выхожу из школы.', null],
+  ['Если планы поменялись и мы идём в другое место – пишу, куда, до того как {пошёл}.', 'уведомление, если {вышел} за «двор»'],
+  ['{Пришёл} в школу или домой – не звоню, вы узнаете сами.', 'уведомление «{пришёл}»'],
+  ['Сел телефон – иду к охраннику, продавцу или маме с ребёнком и прошу позвонить вам. Номер у меня на карточке.', null],
+  ['С незнакомым взрослым никуда не иду, даже если он знает, как меня зовут. Наше слово-пароль: <span class="blank"></span>.', null]
+];
+
+/* ============================================================
+   Навигация
+   ============================================================ */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0,0);
+  $('#sticky').classList.toggle('show', id === '#s-result');
+}
+function goIntro(){ show('#s-intro'); return false; }
+function goStart(){ show('#s-start'); $('#stName').value = S.name; renderAges(); setGender(S.g); track('start_open'); setTimeout(() => $('#stName').focus(), 300); }
+function renderAges(){ $('#stAge').innerHTML = [7,8,9,10,11,12].map(a => `<button class="${a===S.age?'on':''}" onclick="setAge(${a})">${a}</button>`).join(''); }
+function setAge(a){ S.age = a; renderAges(); }
+function setGender(g){ S.g = g; document.querySelectorAll('#stGender button').forEach(b => b.classList.toggle('on', b.dataset.g === g)); }
+function submitStart(){
+  const v = $('#stName').value.trim().replace(/\s+/g,' ');
+  if (!v){ $('#stName').focus(); $('#stName').style.borderColor = 'var(--pink)'; setTimeout(() => $('#stName').style.borderColor = '', 1200); return; }
+  S.name = v[0].toUpperCase() + v.slice(1);
+  $('#wPin').textContent = T('{N} · у школы · 8:12'); $('#wNotif').textContent = T('{N} {пришёл} в школу');
+  step = 0; save(); renderStep(); show('#s-quiz'); track('quiz_start', {age:S.age, g:S.g});
+}
+function restart(){ S.answers.fill(null); S.kid.fill(null); S.route = {dist:null, obst:[], time:17.5}; clearSaved(); goStart(); return false; }
+function resumeSaved(){ const d = loadSaved(); if (!d) return; Object.assign(S, d.S); S.partner = S.partner || null; step = Math.min(d.step||0, 9); renderStep(); show('#s-quiz'); }
+
+function qIndex(st){ return st < ROUTE_STEP ? st : st - 1; }
+function renderStep(){
+  const stepNum = step + 2;
+  $('#pnum').textContent = `${stepNum} из ${TOTAL_STEPS}`;
+  $('#bar').style.width = ((stepNum-1) / TOTAL_STEPS * 100) + '%';
+  requestAnimationFrame(() => { $('#bar').style.width = (stepNum / TOTAL_STEPS * 100) + '%'; });
+  const isRoute = step === ROUTE_STEP;
+  $('#qcard').hidden = isRoute; $('#rcard').hidden = !isRoute;
+  if (isRoute){ renderRoute(); return; }
+  const qi = qIndex(step), q = QUESTIONS[qi];
+  $('#qblock').textContent = q.label;
+  $('#qtext').textContent = T(typeof q.text === 'function' ? q.text(S) : q.text);
+  $('#qhint').textContent = q.hint ? T(q.hint) : ''; $('#qhint').style.display = q.hint ? '' : 'none';
+  $('#qcount').textContent = q.block === 'child' ? T('про {N_vin}') : 'о вас';
+  const box = $('#opts'); box.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt' + (S.answers[qi] === i ? ' on' : '');
+    b.innerHTML = `<span class="radio"></span><span>${T(o[0])}</span>`;
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+}
+function choose(i){
+  S.answers[qIndex(step)] = i; save();
+  document.querySelectorAll('#opts .opt').forEach((el, k) => el.classList.toggle('on', k === i));
+  setTimeout(() => { if (step < 9){ step++; renderStep(); } else finish(); }, 260);
+}
+function prevStep(){ if (step > 0){ step--; renderStep(); } else goStart(); }
+
+/* ============================================================
+   Маршрут – интерактивная карта
+   ============================================================ */
+const PATHS = { 0:'M44 158 C 110 150, 190 100, 300 86', 1:'M44 158 C 80 200, 140 70, 200 128 S 262 70, 300 86', 2:'M44 158 C 70 215, 130 40, 185 150 S 250 56, 300 86' };
+function lerpColor(a, b, t){ const pa = a.match(/\w\w/g).map(h => parseInt(h,16)), pb = b.match(/\w\w/g).map(h => parseInt(h,16)); return '#' + pa.map((v,i) => Math.round(v + (pb[i]-v)*t).toString(16).padStart(2,'0')).join(''); }
+function darkness(time){ return Math.max(0, Math.min(1, (time - 16) / 3)); }
+function fmtTime(t){ const h = Math.floor(t), m = (t % 1) ? '30' : '00'; return `${h}:${m}`; }
+function routeSVG(r){
+  const d = darkness(r.time), bg = lerpColor('F5F9FF','2B3752', d), blockC = lerpColor('FFFFFF','3A4866', d), lineC = lerpColor('E4EFFA','4A5878', d);
+  const night = d >= .5, pathC = night ? '#FFFFFF' : '#0085FF', textC = night ? '#FFFFFF' : '#065EB1', labelBg = night ? '#1F2A44' : '#FFFFFF';
+  const dist = r.dist == null ? 0 : r.dist;
+  const stars = d > .6 ? `<g fill="#FFFFFF" opacity="${((d-.6)*2.5).toFixed(2)}"><circle cx="60" cy="24" r="1.2"/><circle cx="130" cy="40" r="1"/><circle cx="210" cy="18" r="1.3"/><circle cx="330" cy="30" r="1"/><circle cx="270" cy="52" r=".9"/></g>` : '';
+  const sun = night ? `<circle cx="318" cy="26" r="9" fill="#FFF3C4" opacity="${((d-.5)*2).toFixed(2)}"/>` : `<circle cx="318" cy="26" r="9" fill="#FFD966" opacity="${(1-d*2).toFixed(2)}"/>`;
+  return `<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">
+    <rect width="360" height="210" fill="${bg}"/>${stars}${sun}
+    <g fill="${blockC}"><rect x="-10" y="60" width="90" height="48" rx="8"/><rect x="104" y="30" width="80" height="54" rx="8"/><rect x="214" y="110" width="150" height="56" rx="8"/><rect x="100" y="150" width="90" height="56" rx="8"/><rect x="214" y="30" width="60" height="40" rx="8"/></g>
+    <g stroke="${lineC}" stroke-width="2" fill="none"><path d="M0 125 H360"/><path d="M92 0 V210"/><path d="M200 0 V210"/><path d="M290 0 V125"/></g>
+    <path class="rp" d="${PATHS[dist]}" stroke="${pathC}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 8" fill="none"/>
+    <g transform="translate(44 158)"><rect x="-16" y="-14" width="32" height="26" rx="5" fill="${labelBg}" stroke="${pathC}"/><path d="M-10 -14 L0 -24 L10 -14" fill="none" stroke="${pathC}" stroke-width="2" stroke-linejoin="round"/><text x="0" y="4" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8" font-weight="700" fill="${textC}">ДОМ</text></g>
+    <g transform="translate(300 86)"><rect x="-26" y="-12" width="52" height="24" rx="6" fill="${labelBg}" stroke="${pathC}"/><text x="0" y="4" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="700" fill="${textC}">ШКОЛА</text></g>
+    <g class="marks"></g>
+    <text x="12" y="200" font-family="Noto Sans, sans-serif" font-size="9" font-weight="600" fill="${d > .3 ? '#FFFFFF' : '#5D6974'}">${fmtTime(r.time)}${r.time >= 17.5 ? ' · уже темно' : r.time >= 16.5 ? ' · сумерки' : ' · светло'}</text>
+  </svg>`;
+}
+function placeMarks(box, r){
+  const svg = box.querySelector('svg'); if (!svg) return; const path = svg.querySelector('.rp'), g = svg.querySelector('.marks');
+  let L = 0; try { L = path.getTotalLength(); } catch(e){} if (!L) return;
+  const ts = [0.3, 0.52, 0.7, 0.86]; const night = darkness(r.time) >= .5; let html = '';
+  r.obst.forEach((oi, k) => {
+    const p = path.getPointAtLength(L * ts[k % ts.length]); const label = OBST[oi][0]; const w = label.length * 5.6 + 16;
+    const oy = k % 2 === 0 ? -24 : 24;
+    html += `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle r="9" fill="${night?'#FFFFFF':'#065EB1'}"/><text y="3.5" text-anchor="middle" font-family="Mulish, sans-serif" font-size="9" font-weight="800" fill="${night?'#065EB1':'#FFFFFF'}">${OBST[oi][1]}</text><rect x="${(-w/2).toFixed(1)}" y="${oy-9}" width="${w}" height="18" rx="9" fill="${night?'#1F2A44':'#FFFFFF'}" stroke="${night?'rgba(255,255,255,.3)':'#E4EFFA'}"/><text x="0" y="${oy+3.5}" text-anchor="middle" font-family="Noto Sans, sans-serif" font-size="8.5" font-weight="600" fill="${night?'#FFFFFF':'#1F252E'}">${label}</text></g>`;
+  });
+  if (r.dist === 2){ const p = path.getPointAtLength(L * 0.42); html += `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><rect x="-13" y="-9" width="26" height="18" rx="4" fill="${night?'#FFFFFF':'#0085FF'}"/><rect x="-9" y="-5" width="18" height="7" rx="1.5" fill="${night?'#0085FF':'#FFFFFF'}" opacity=".9"/><circle cx="-6" cy="8" r="2" fill="${night?'#FFFFFF':'#0085FF'}"/><circle cx="6" cy="8" r="2" fill="${night?'#FFFFFF':'#0085FF'}"/></g>`; }
+  g.innerHTML = html;
+}
+function renderRoute(){
+  $('#rTitleQ').textContent = T('Маршрут {N_rod}: дом → школа');
+  $('#rHintQ').textContent = T('Соберите дорогу, которой {он} ходит чаще всего. Карта схематичная – важны не метры, а то, что на пути.');
+  $('#rDist').innerHTML = DIST.map((d,i) => `<button class="${S.route.dist===i?'on':''}" onclick="setDist(${i})">${d[0]}</button>`).join('');
+  $('#rObst').innerHTML = OBST.map((o,i) => `<button class="${S.route.obst.includes(i)?'on':''}" onclick="toggleObst(${i})">${o[0]}</button>`).join('');
+  $('#rTime').value = S.route.time; drawRoute();
+}
+function drawRoute(){
+  const box = $('#mapQ'); box.innerHTML = routeSVG(S.route); placeMarks(box, S.route);
+  $('#rTimeV').textContent = fmtTime(S.route.time); $('#rTimeV').classList.toggle('dark', S.route.time >= 17.5);
+  $('#rNote').textContent = S.route.time >= 17.5 ? 'В октябре в это время уже темно – дорога домой идёт в сумерках или в темноте.' : S.route.time >= 16.5 ? 'Сумерки. К ноябрю в это время будет темно.' : 'Светло – дорога домой при свете дня.';
+  $('#rNext').disabled = S.route.dist == null;
+}
+function setDist(i){ S.route.dist = i; save(); renderRoute(); }
+function toggleObst(i){ const k = S.route.obst.indexOf(i); if (k >= 0) S.route.obst.splice(k,1); else S.route.obst.push(i); save(); renderRoute(); }
+function setTime(v){ S.route.time = parseFloat(v); save(); drawRoute(); }
+function submitRoute(){ if (S.route.dist == null) return; track('route_done', {dist:S.route.dist, obst:S.route.obst.length, time:S.route.time}); step++; save(); renderStep(); }
+function routeRisk(r){ const o = r.obst.length === 0 ? 0 : r.obst.length === 1 ? 1 : 2; const t = r.time <= 16 ? 0 : r.time <= 17 ? 1 : 2; return (r.dist||0) + o + t; }
+
+/* ============================================================
+   Подсчёт и результат
+   ============================================================ */
+function scoreOf(answers, route){
+  let child = 0, anx = 0;
+  QUESTIONS.forEach((q, i) => { const v = answers[i] == null ? 1 : q.opts[answers[i]][1]; if (q.block === 'child') child += v; else anx += v; });
+  const rr = routeRisk(route), readiness = child + (6 - rr);
+  const key = readiness >= 12 ? (anx >= 3 ? 'p1' : 'p2') : readiness >= 7 ? 'p3' : 'p4';
+  return { child, route:rr, anx, readiness, key };
+}
+const lvlR = s => s.readiness >= 12 ? 'справляется' : s.readiness >= 7 ? 'почти' : 'пока рано';
+const lvlA = s => s.anx >= 4 ? 'высокая' : s.anx >= 2 ? 'заметная' : 'спокойно';
+
+function finish(){
+  const s = scoreOf(S.answers, S.route); const p = PROFILES[s.key]; currentProfile = p; save();
+  const ageNote = S.age <= 8 ? 'В семь-восемь лет большинство детей ещё не удерживают правила на улице без взрослого: так устроено внимание в этом возрасте. Это пройдёт само, а навыки, которые вы заложите сейчас, останутся.' : `В ${S.age} лет навыки обычно уже появляются, а вот маршрут или привычка предупреждать часто отстают – по ответам видно именно это. Это поправимо за несколько недель.`;
+  const TT = str => T(str.replace('{ageNote}', ageNote));
+
+  $('#rTitle').textContent = TT(p.title); $('#rLead').textContent = TT(p.lead);
+  $('#rText').innerHTML = p.text.map(t => `<p>${TT(t)}</p>`).join('') + `<div class="sign">– ${$('.author .n').textContent.trim()}, детский психолог</div>`;
+  $('#sChildL').textContent = T('Готовность {N_rod}');
+  $('#sChildV').textContent = lvlR(s); $('#sAnxV').textContent = lvlA(s);
+  $('#sChild').style.width = '0'; $('#sAnx').style.width = '0';
+  setTimeout(() => { $('#sChild').style.width = Math.max(8, Math.round(s.readiness/18*100)) + '%'; $('#sAnx').style.width = Math.max(8, Math.round(s.anx/6*100)) + '%'; }, 200);
+
+  // карта маршрута на результате (метки ставим после показа экрана)
+  $('#mapR').innerHTML = routeSVG(S.route);
+  const parts = [`<b>${DIST[S.route.dist||0][0]}</b>`];
+  parts.push(S.route.obst.length ? 'на пути – ' + S.route.obst.map(i => OBST[i][0]).join(', ') : 'без сложных участков');
+  parts.push(S.route.time >= 17.5 ? `возвращается в <b>${fmtTime(S.route.time)}</b>, осенью уже в темноте` : `возвращается в ${fmtTime(S.route.time)}, засветло`);
+  const riskLine = s.route >= 4 ? ' Часть вопроса решается не навыками ребёнка, а самим маршрутом – см. план, этап «Маршрут».' : s.route === 3 ? ' Главный источник тревоги осенью – тёмное время после секций.' : '';
+  $('#mapCap').innerHTML = T('Маршрут {N_rod}: ') + parts.join(' · ') + '.' + riskLine;
+
+  // проверки
+  $('#kidH').textContent = T('Спросите {самого} {N_vin}');
+  $('#kidP').textContent = T('Пять тех же ситуаций – вопросы для {N_rod}, крупно и на «ты». Потом сравним: где вы угадали, а где {он} {ответил} иначе.');
+  $('#kidBtn').innerHTML = `<span>${T('Дать телефон {N_dat}')}</span>`;
+  $('#kidBtn').hidden = false; $('#kidCmp').hidden = true;
+  $('#partnerP').textContent = T('Отправьте ссылку – второй родитель ответит на те же вопросы про {N_vin}, и вы увидите, одинаково ли оцениваете {его} и у кого тревога выше.');
+  $('#partnerCmp').hidden = true;
+
+  // набор
+  $('#demoName').textContent = T('Уведомления придут про {N_vin}.');
+  $('#demoBtns').innerHTML = [
+    ['zone', T('{N} {пришёл} в школу'), 'уведомление о приходе – без звонка', 'arrived'],
+    ['pin', T('{N} {вышел} за границу «Двор»'), 'геозона – если ушёл дальше, чем договорились', 'zone'],
+    ['bell', 'Громкий сигнал', T('телефон {N_rod} зазвонит даже на беззвуке'), 'signal']
+  ].map(d => `<button class="dbtn" onclick="demoPush('${d[3]}')"><span class="di">${ICONS[d[0]]}</span><span><span class="dt">${d[1]}</span><br><span class="dd">${d[2]}</span></span><span class="go">показать</span></button>`).join('');
+  $('#planDsc').textContent = TT(p.planDsc);
+  $('#rPlan').innerHTML = p.plan.map(st => `<div class="stage"><div class="d"><small>дни</small>${st[0]}</div><div><div class="t">${TT(st[1])}</div><div class="x">${TT(st[2])}</div></div></div>`).join('');
+  $('#cWho').textContent = T('между {N_tv} и родителями');
+  $('#cList').innerHTML = CONTRACT.map(c => `<li><div>${T(c[0])}${c[1] ? `<span class="app"><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>в приложении: ${T(c[1])}</span>` : ''}</div></li>`).join('');
+  $('#cSignDate').textContent = new Date().toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
+  $('#cardTtl').textContent = T('Карточка «Если я {потерялся}»');
+  $('#gName').value = S.name; syncCard();
+  renderTalks();
+  $('#rToday').textContent = TT(p.today);
+  const link = buildLink(p.key);
+  ['#ctaMain','#ctaBottom','#ctaSticky'].forEach(id => { $(id).href = link; $(id).onclick = () => track('cta_install', {profile:p.key, place:id.slice(1)}); });
+  $('#promoCode').textContent = promo;
+
+  show('#s-result');
+  placeMarks($('#mapR'), S.route);
+  if (S.kid.every(v => v != null)) renderKidCompare();
+  if (S.partner) renderPartnerCompare();
+  track('quiz_finish', {profile:p.key, readiness:s.readiness, anxiety:s.anx, route:s.route, partner:!!S.partner});
+}
+function renderTalks(recIds){
+  const rec = new Set(recIds || []);
+  $('#rTalks').innerHTML = TALKS.map(t => `<div class="talk ${rec.has(t.id)?'rec':''}">${rec.has(t.id) ? `<span class="rec-tag">${T('по ответам {N_rod}')}</span>` : ''}<div class="w">${t.when}</div><h4>${T(t.title)}</h4>${t.lines.map(l => `<div class="line ${l[0]!=='Вы'?'child':''}"><span class="who">${T(l[0])}</span><span>${T(l[1])}</span></div>`).join('')}<div class="dont">${T(t.dont)}</div></div>`).join('');
+}
+
+/* ============================================================
+   Демо-уведомления
+   ============================================================ */
+let pushTimer = null;
+function demoPush(kind){
+  const now = new Date(); const hhmm = `${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const v = {
+    arrived:[T('{N} {пришёл} в школу'), `${hhmm} · у школы · телефон заряжен на 86%`],
+    zone:[T('{N} {вышел} за границу «Двор»'), `${hhmm} · двигается в сторону парка · 240 м от дома`],
+    signal:['Громкий сигнал отправлен', T('Телефон {N_rod} звонит на полной громкости, даже если стоит беззвук')]
+  }[kind];
+  $('#pushT').textContent = v[0]; $('#pushB').textContent = v[1];
+  const el = $('#push'); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  if (kind === 'signal' && navigator.vibrate) navigator.vibrate([220, 90, 220, 90, 320]);
+  clearTimeout(pushTimer); pushTimer = setTimeout(hidePush, 4200);
+  track('demo_push', {kind});
+}
+function hidePush(){ $('#push').classList.remove('show'); }
+
+/* ============================================================
+   Детская версия
+   ============================================================ */
+function startKid(){
+  kstep = 0;
+  $('#khBig').textContent = T('Передайте телефон {N_dat}');
+  $('#khP').textContent = T('Пять коротких вопросов. Отвечать будет {он} {сам} – без подсказок, это важно для сравнения.');
+  $('#kidHand').hidden = false; $('#kidQuiz').hidden = true; $('#kidDone').hidden = true;
+  show('#s-kid'); track('kid_start');
+}
+function kidBegin(){ $('#kidHand').hidden = true; $('#kidQuiz').hidden = false; renderKid(); }
+function renderKid(){
+  const q = KID[kstep];
+  $('#kpnum').textContent = `${kstep+1} из 5`;
+  $('#kbar').style.width = (kstep / 5 * 100) + '%'; requestAnimationFrame(() => $('#kbar').style.width = ((kstep+1) / 5 * 100) + '%');
+  $('#kHello').textContent = kstep === 0 ? T('Привет, {N}! Это вопросы для тебя') : T('{N}, вопрос ' + (kstep+1));
+  $('#kq').textContent = T(q.text);
+  $('#kopts').innerHTML = q.opts.map((o,i) => `<button class="opt ${S.kid[kstep]===i?'on':''}" onclick="kidChoose(${i})"><span class="ltr">${'АБВ'[i]}</span><span>${T(o[0])}</span></button>`).join('');
+  $('#kback').disabled = kstep === 0;
+}
+function kidChoose(i){
+  S.kid[kstep] = i; save();
+  document.querySelectorAll('#kopts .opt').forEach((el,k) => el.classList.toggle('on', k===i));
+  setTimeout(() => {
+    if (kstep < 4){ kstep++; renderKid(); }
+    else { $('#kidQuiz').hidden = true; $('#kdBig').textContent = T('Спасибо, {N}!'); $('#kdP').textContent = T('Ты {ответил} на все вопросы. Теперь верни телефон маме или папе – дальше для них.'); $('#kidDone').hidden = false; window.scrollTo(0,0); }
+  }, 260);
+}
+function kidPrev(){ if (kstep > 0){ kstep--; renderKid(); } }
+function kidFinish(){ show('#s-result'); renderKidCompare(); setTimeout(() => $('#kidBlock').scrollIntoView({behavior:'smooth', block:'start'}), 80); track('kid_finish'); }
+function renderKidCompare(){
+  const rows = []; let match = 0, n = 0; const rec = new Set(); const gaps = [];
+  KID.forEach((k, i) => {
+    const pa = S.answers[k.p], ka = S.kid[i]; if (pa == null || ka == null) return; n++;
+    const ps = QUESTIONS[k.p].opts[pa][1], ks = k.opts[ka][1];
+    const ok = ps === ks, over = ps > ks; if (ok) match++;
+    const tag = ok ? '<span class="tag ok">совпало</span>' : over ? '<span class="tag gap">вы ждали большего</span>' : `<span class="tag gap">${T('{он} увереннее')}</span>`;
+    rows.push(`<div class="row"><div><div class="s">${k.s}</div><div class="a"><b>Вы:</b> ${T(QUESTIONS[k.p].opts[pa][0]).toLowerCase()}<br><b>${S.name}:</b> ${T(k.opts[ka][0]).toLowerCase()}</div></div>${tag}</div>`);
+    if (!ok && over){ gaps.push(k.s.toLowerCase()); if (i===1) rec.add('stranger'); if (i===2) rec.add('battery'); if (i===0 || i===3) rec.add('calls'); }
+  });
+  let sum;
+  if (match === n) sum = T('<b>Совпало всё.</b> Вы хорошо знаете {N_vin} – и {он} знает, что делать. Договор и приложение в этом случае не про контроль, а про спокойные вечера для вас.');
+  else if (gaps.length) sum = T(`<b>Совпало ${match} из ${n}.</b> Там, где вы ждали большего, – ${gaps.join(', ')} – нужен не выговор, а один разговор по дороге. Нужные разговоры отмечены в наборе, пункт 5.`);
+  else sum = T(`<b>Совпало ${match} из ${n}.</b> {N} оценивает себя увереннее, чем вы. Это хороший знак: часть вашей тревоги – про вас самих. План «отойти на шаг» – именно об этом.`);
+  $('#kidCmp').innerHTML = `<div class="cmp">${rows.join('')}</div><div class="cmp-sum">${sum}</div>`;
+  $('#kidCmp').hidden = false; $('#kidBtn').hidden = true;
+  if (rec.size){ renderTalks([...rec]); $('#itemTalks').open = true; $('#talksDsc').textContent = T('Отмечены те, что нужны по ответам {N_rod}'); }
+}
+
+/* ============================================================
+   Второй родитель – состояние в ссылке, без сервера
+   ============================================================ */
+function encodeState(){ const o = {n:S.name, g:S.g, a:S.age, q:S.answers, r:[S.route.dist, S.route.obst, S.route.time]}; return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function decodeState(s){ try{ const o = JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))))); return {name:o.n, g:o.g, age:o.a, answers:o.q, route:{dist:o.r[0], obst:o.r[1]||[], time:o.r[2]}}; }catch(e){ return null; } }
+function sharePartner(){
+  const url = CONFIG.shareUrl + '#p=' + encodeState();
+  const text = T('Прошла тест психолога про {N_vin} – «Пора отпускать?». Пройди тоже, сравним, кто из нас спокойнее:');
+  window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text), '_blank', 'noopener');
+  track('partner_share');
+}
+function renderPartnerCompare(){
+  const me = scoreOf(S.answers, S.route), pt = scoreOf(S.partner.answers, S.partner.route);
+  const mini = (l, txt, pct, cls) => `<div class="mini ${cls}"><div class="l"><span>${l}</span><b>${txt}</b></div><div class="t"><i style="width:${Math.max(6, Math.round(pct))}%"></i></div></div>`;
+  const col = (who, s) => `<div class="col"><div class="who">${who}</div>${mini(T('готовность {N_rod}'), lvlR(s), s.readiness/18*100, '')}${mini('тревога', lvlA(s), s.anx/6*100, 'anx')}</div>`;
+  const dR = me.readiness - pt.readiness, dA = me.anx - pt.anx; const lines = [];
+  lines.push(Math.abs(dR) <= 2 ? T('Готовность {N_rod} вы оценили одинаково.') : T(`Готовность {N_rod} вы видите по-разному: ${dR > 0 ? 'вы видите' : 'второй родитель видит'} больше навыков. Пять вопросов самому ребёнку рассудят – блок выше.`));
+  lines.push(Math.abs(dA) <= 1 ? 'Тревога у вас на одном уровне.' : `Тревога ${dA > 0 ? 'у вас выше' : 'выше у второго родителя'}. Это ресурс: пусть первые самостоятельные дни ведёт тот, кому легче не звонить, а второй получает уведомления.`);
+  $('#partnerCmp').innerHTML = `<div class="duo">${col('Вы', me)}${col('Второй родитель', pt)}</div><div class="cmp-sum">${lines.join(' ')}</div>`;
+  $('#partnerCmp').hidden = false;
+  track('partner_compare');
+}
+
+/* ============================================================
+   Копирование, шаринг, карточка
+   ============================================================ */
+function toast(msg){ const t = $('#toast'); t.textContent = msg || 'Скопировано'; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800); }
+async function copyText(text, msg){ try { await navigator.clipboard.writeText(text); toast(msg); } catch(e){ const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg); } }
+function copyPromo(){ copyText(promo, 'Код скопирован'); track('promo_copy'); }
+const strip = s => s.replace(/<[^>]+>/g,'');
+function planText(){ const p = currentProfile; if (!p) return ''; return T(`План на две недели – «${strip(p.title)}»\n\n`) + p.plan.map(st => T(`Дни ${st[0]} · ${st[1]}\n${strip(st[2])}`)).join('\n\n') + `\n\n${CONFIG.shareUrl}`; }
+function contractText(){ return T('Договор о прогулке между {N_tv} и родителями\n\n') + CONTRACT.map((c,i) => `${i+1}. ` + T(strip(c[0]).replace(/\s+/g,' '))).join('\n') + `\n\nПодписи: ${S.name} ______  родитель ______  дата ______\n\n${CONFIG.shareUrl}`; }
+function tgShare(text){ window.open('https://t.me/share/url?url=' + encodeURIComponent(CONFIG.shareUrl) + '&text=' + encodeURIComponent(text), '_blank', 'noopener'); }
+function sharePlan(){ tgShare(planText()); track('share_plan'); }
+function copyPlan(){ copyText(planText(), 'План скопирован'); }
+function shareContract(){ tgShare(contractText()); track('share_contract'); }
+function copyContract(){ copyText(contractText(), 'Договор скопирован'); }
+
+const gName = $('#gName'), gPhone = $('#gPhone'), gAddr = $('#gAddr');
+function syncCard(){
+  const n = gName.value.trim() || S.name || 'Миша', ph = gPhone.value.trim() || '+7 900 000-00-00', ad = gAddr.value.trim();
+  $('#pName').textContent = n; $('#pPhone').textContent = ph; $('#pAddr').textContent = ad || 'ул. Ленина, 10, кв. 5';
+  $('#pAddr').style.opacity = $('#pAddrL').style.opacity = ad ? 1 : .45;
+  $('#pK').textContent = T('Если я {потерялся}'); $('#pFoot').textContent = 'Если телефон сел – я подойду к охраннику, продавцу или маме с ребёнком и попрошу позвонить.';
+}
+[gName, gPhone, gAddr].forEach(el => el.addEventListener('input', syncCard));
+function roundRect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function wrapText(ctx, text, x, y, maxW, lh){ const words = text.split(' '); let line = '', yy = y; for (const w of words){ const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line){ ctx.fillText(line, x, yy); line = w; yy += lh; } else line = t; } if (line) ctx.fillText(line, x, yy); return yy + lh; }
+async function downloadCard(kind){
+  await (document.fonts && document.fonts.ready);
+  const n = gName.value.trim() || S.name || 'Миша', ph = gPhone.value.trim() || '+7 900 000-00-00', ad = gAddr.value.trim();
+  const W = 1080, H = kind === 'wall' ? 1920 : 1350;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d');
+  ctx.fillStyle = kind === 'wall' ? '#0085FF' : '#F5F9FF'; ctx.fillRect(0,0,W,H);
+  const cw = 900, ch = kind === 'wall' ? 760 : 1000, cx = (W-cw)/2, cy = kind === 'wall' ? H*0.5 - ch/2 + 160 : (H-ch)/2;
+  ctx.save(); ctx.shadowColor = 'rgba(6,94,177,.25)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 24; ctx.fillStyle = '#fff'; roundRect(ctx, cx, cy, cw, ch, 48); ctx.fill(); ctx.restore();
+  ctx.lineWidth = 6; ctx.strokeStyle = '#0085FF'; roundRect(ctx, cx, cy, cw, ch, 48); ctx.stroke();
+  let y = cy + 110; const x = cx + 72, maxW = cw - 144;
+  ctx.fillStyle = '#0085FF'; ctx.font = '700 30px "Noto Sans", sans-serif'; ctx.fillText(T('ЕСЛИ Я {потерялся}').toUpperCase(), x, y); y += 90;
+  ctx.fillStyle = '#1B1B1B'; ctx.font = '800 84px Mulish, sans-serif'; y = wrapText(ctx, n, x, y, maxW, 90) + 20;
+  ctx.fillStyle = '#5D6974'; ctx.font = '500 32px "Noto Sans", sans-serif'; ctx.fillText('Позвоните маме или папе', x, y); y += 64;
+  ctx.fillStyle = '#1B1B1B'; ctx.font = '800 60px Mulish, sans-serif'; ctx.fillText(ph, x, y); y += 70;
+  if (ad){ ctx.fillStyle = '#5D6974'; ctx.font = '500 32px "Noto Sans", sans-serif'; ctx.fillText('Я живу', x, y); y += 56; ctx.fillStyle = '#1B1B1B'; ctx.font = '800 44px Mulish, sans-serif'; y = wrapText(ctx, ad, x, y, maxW, 54) + 10; }
+  ctx.fillStyle = '#F5F9FF'; roundRect(ctx, x, y + 10, maxW, 150, 28); ctx.fill();
+  ctx.fillStyle = '#1F252E'; ctx.font = '500 30px "Noto Sans", sans-serif'; wrapText(ctx, 'Если телефон сел – я подойду к охраннику, продавцу или маме с ребёнком и попрошу позвонить.', x + 32, y + 68, maxW - 64, 42);
+  ctx.fillStyle = '#8A96A3'; ctx.font = '600 26px "Noto Sans", sans-serif'; ctx.fillText('Где мои дети · ГМД-медиа', x, cy + ch - 56);
+  if (kind === 'wall'){ ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 34px "Noto Sans", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Этот телефон принадлежит ребёнку', W/2, cy - 70); ctx.textAlign = 'left'; }
+  const a = document.createElement('a'); a.download = (kind === 'wall' ? 'oboi-' : 'kartochka-') + n.toLowerCase().replace(/[^a-zа-яё0-9]+/gi,'-') + '.png'; a.href = c.toDataURL('image/png'); a.click();
+  toast(kind === 'wall' ? 'Обои сохранены' : 'Карточка сохранена'); track('card_download', {kind});
+}
+
+/* голосовое психолога */
+let audio = null;
+const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>', ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+function playVoice(){
+  if (!CONFIG.voiceSrc){ toast('Запись появится после разговора с психологом'); return; }
+  if (!audio){ audio = new Audio(CONFIG.voiceSrc); audio.onended = () => $('#voicePlay').innerHTML = ICON_PLAY; }
+  if (audio.paused){ audio.play(); $('#voicePlay').innerHTML = ICON_PAUSE; } else { audio.pause(); $('#voicePlay').innerHTML = ICON_PLAY; }
+  track('voice_play');
+}
+
+/* ============================================================
+   Инициализация
+   ============================================================ */
+(function init(){
+  document.querySelectorAll('[data-tariff]').forEach(el => el.textContent = CONFIG.tariff);
+  document.querySelectorAll('[data-days]').forEach(el => el.textContent = CONFIG.days);
+  if (blogger){ $('#invite').hidden = false; $('#inviteAva').textContent = blogger[0].toUpperCase(); $('#inviteText').textContent = `Вас пригласила @${blogger} – бонус активируется по её коду`; }
+  $('#promoCode').textContent = promo;
+  if (CONFIG.voiceSrc){ $('#voicePlay').classList.remove('off'); $('#voiceSub').textContent = '0:40'; }
+  $('#stName').addEventListener('keydown', e => { if (e.key === 'Enter') submitStart(); });
+  // ссылка от второго родителя
+  const h = new URLSearchParams(location.hash.slice(1)); const pc = h.get('p');
+  if (pc){ const d = decodeState(pc); if (d && d.name){ S.partner = d; S.name = d.name; S.g = d.g; S.age = d.age; $('#partnerInvite').hidden = false; $('#partnerInviteText').textContent = T('Второй родитель уже ответил про {N_vin}. Пройдите вы – сравним'); $('#wPin').textContent = T('{N} · у школы · 8:12'); $('#wNotif').textContent = T('{N} {пришёл} в школу'); } }
+  // сохранённый прогресс
+  const sv = loadSaved();
+  if (!pc && sv && sv.S && sv.S.name && sv.S.answers.some(a => a != null) && !sv.S.answers.every(a => a != null)){ $('#resume').hidden = false; $('#resumeBtn').innerHTML = `<span>${T('Продолжить про {N_vin}', sv.S)}</span>`; }
+  syncCard();
+  track('page_view', {partner:!!pc});
+})();
+</script>
+</body>
+</html>
