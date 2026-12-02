@@ -5,61 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="format-detection" content="telephone=no">
-<meta name="theme-color" content="#0085FF">
+<meta name="theme-color" content="#EEF5FF">
 <title>Где мои дети – скачать приложение</title>
-<meta name="description" content="Приложение для родителей: видно, где ребёнок, и приходит уведомление, когда он дошёл до школы или вернулся домой.">
+<meta name="description" content="Всегда знайте, где ваш ребёнок: приложение пришлёт уведомление, когда он вышел из школы или пришёл домой.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Где мои дети">
-<meta property="og:description" content="Приложение для родителей: видно, где ребёнок, и приходит уведомление, когда он дошёл до школы.">
+<meta property="og:description" content="Всегда знайте, где ваш ребёнок: уведомления, когда он вышел из школы или пришёл домой.">
 <!-- og:image: абсолютный адрес картинки 1200×630 – проставить при выкладке -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --blue:#0085FF; --blue-deep:#065EB1; --blue-200:#99CEFF; --blue-100:#E5F3FF; --blue-050:#F5F9FF;
+  --blue:#0085FF; --blue-deep:#065EB1; --blue-300:#57AEFF; --blue-200:#99CEFF; --blue-100:#E5F3FF; --page:#EEF5FF;
+  --pink:#FE3B84; --star:#FFC531;
   --ink:#1B1B1B; --gray:#5D6974; --line:#E4EFFA; --white:#FFFFFF;
   --head:"Mulish",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --text:"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{font-family:var(--text);color:var(--ink);background:var(--blue-050);min-height:100vh;min-height:100dvh;
-  display:flex;align-items:center;justify-content:center;padding:16px}
+body{font-family:var(--text);color:var(--ink);background:var(--page);min-height:100vh;min-height:100dvh;padding:16px 16px 28px}
 img,svg{max-width:100%;height:auto}
 [hidden]{display:none!important}
 
-.wrap{width:100%;max-width:440px}
-.card{background:var(--white);border-radius:24px;padding:28px 22px 24px;box-shadow:0 12px 32px -16px rgba(6,94,177,.22)}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.brand .icon{width:48px;height:48px;border-radius:12px;box-shadow:0 0 0 1px var(--line);flex:none;display:block}
-.brand .word{width:132px;height:auto;display:block}
-.status{font-size:14px;line-height:1.4;color:var(--gray);margin-bottom:8px}
-h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin-bottom:10px}
-.lead{font-size:16px;line-height:1.5;color:var(--gray);margin-bottom:20px}
+.wrap{width:100%;max-width:440px;margin:0 auto}
+.card{background:var(--white);border-radius:24px;padding:20px 20px 22px;box-shadow:0 12px 32px -18px rgba(6,94,177,.25)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.brand .icon{width:40px;height:40px;border-radius:12px;box-shadow:0 0 0 1px var(--line);flex:none;display:block}
+.brand .word{width:124px;height:auto;display:block}
+.status{font-size:14px;line-height:1.4;color:var(--gray);margin-bottom:6px}
+h1{font-family:var(--head);font-weight:800;font-size:28px;line-height:1.12;letter-spacing:-.015em;margin-bottom:12px}
+.lead{display:none;font-size:15.5px;line-height:1.48;color:var(--gray);margin-bottom:14px}
 
-.promo{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--blue-100);
-  border-radius:16px;padding:12px 14px;margin-bottom:16px}
-.promo-label{font-size:13px;line-height:1.35;color:var(--gray)}
-.promo-code{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:.06em;color:var(--blue-deep);margin-top:2px}
-.promo-copy{font:600 14px/1 var(--text);background:var(--white);color:var(--blue-deep);border:0;border-radius:12px;
-  padding:11px 12px;cursor:pointer;flex:none;-webkit-tap-highlight-color:transparent}
+/* карта с уведомлением – как на сайте ГМД; на телефоне узкой полосой */
+.scene{position:relative;height:80px;border-radius:16px;overflow:hidden;background:#E4EEFB;margin-bottom:10px}
+.scene .map{position:absolute;inset:0;width:100%;height:100%}
+.note{position:absolute;display:flex;align-items:center;gap:9px;background:var(--white);border-radius:14px;padding:8px 11px 8px 8px;
+  box-shadow:0 8px 20px -10px rgba(6,94,177,.35);white-space:nowrap}
+.note .ic{width:32px;height:32px;border-radius:9px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
+.note .ic svg{width:19px;height:19px;fill:#fff}
+.note b{display:block;font-family:var(--head);font-weight:800;font-size:13.5px;line-height:1.2}
+.note span{display:block;font-size:12px;line-height:1.25;color:var(--gray)}
+.note.n1{left:10px;top:50%;transform:translateY(-50%)}
+.note.n2{right:10px;bottom:12px;display:none}
 
-.cta{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border:0;border-radius:16px;
-  background:var(--blue);color:var(--white);text-decoration:none;font-family:var(--head);font-weight:800;font-size:18px;
+.rating{display:none;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--gray);margin-bottom:14px}
+.rating span{display:inline-flex;align-items:center;gap:4px}
+.rating b{color:var(--ink);font-weight:600}
+.rating svg{width:15px;height:15px;fill:var(--star)}
+.rating .wide{display:none}
+
+.users{font-size:13.5px;line-height:1.38;color:var(--gray);margin:-4px 0 12px}
+.users b{color:var(--ink);font-weight:600}
+
+/* купон: код по центру (нажатие копирует) и инструкция, где его ввести */
+.coupon{background:var(--blue-100);border:1.5px dashed var(--blue-300);border-radius:16px;padding:10px 14px 12px;margin-bottom:12px;text-align:center}
+.coupon-label{font-size:12.5px;line-height:1.35;color:var(--gray)}
+.code-btn{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:4px 14px 4px 16px;border:0;border-radius:12px;
+  background:var(--white);cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.code-btn:active{transform:scale(.98)}
+.code-btn svg{width:18px;height:18px;fill:var(--blue);flex:none}
+.coupon-code{font-family:var(--head);font-weight:800;font-size:26px;letter-spacing:.08em;color:var(--blue-deep)}
+.code-hint{font-size:12.5px;line-height:1.3;color:var(--gray);margin-top:4px}
+.code-hint.ok{color:var(--blue-deep);font-weight:600}
+.steps{list-style:none;counter-reset:s;text-align:left;display:grid;gap:5px;margin-top:9px;padding-top:9px;border-top:1.5px dashed var(--blue-200)}
+.steps li{counter-increment:s;display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:23px;color:var(--ink)}
+.steps li:before{content:counter(s);flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--white);color:var(--blue-deep);
+  font-family:var(--head);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps .t{display:flex;flex-wrap:wrap;align-items:center;column-gap:5px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;background:var(--white);border-radius:8px;padding:0 8px 0 6px;
+  box-shadow:0 0 0 1.5px var(--blue);font-weight:600;color:var(--ink);white-space:nowrap}
+.chip svg{width:15px;height:15px;fill:var(--blue)}
+
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:16px;padding:8px 16px;
+  background:var(--blue);color:var(--white);text-decoration:none;font-family:var(--head);font-weight:800;font-size:18px;text-align:center;
   cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cta:active{background:var(--blue-deep)}
-.alt{font-size:14px;line-height:1.45;color:var(--gray);margin-top:14px;text-align:center}
-.alt a,.linklike{color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px;background:none;border:0;
-  font:inherit;cursor:pointer;padding:0}
+.cta.done{background:var(--blue-deep);font-size:16px}
+.note-under{font-size:13px;color:var(--gray);text-align:center;margin-top:8px}
+.alt{font-size:14px;line-height:1.45;color:var(--gray);margin-top:12px;text-align:center}
+.alt a,.linklike{color:var(--blue-deep);text-decoration:underline;text-underline-offset:2px;background:none;border:0;font:inherit;cursor:pointer;padding:0}
 .stores{display:flex;gap:10px;margin-top:4px}
 .stores a{flex:1;display:flex;align-items:center;justify-content:center;height:48px;border-radius:14px;background:var(--blue);
   color:var(--white);text-decoration:none;font-weight:600}
 
+/* кнопка меню приложения (☰ слева вверху на экране с картой) */
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:3px;width:24px;height:24px;flex:none;
+  border-radius:7px;background:var(--white);padding:0 6px;box-shadow:0 0 0 1.5px var(--blue)}
+.burger i{display:block;height:2px;border-radius:2px;background:#3A4350}
+
 .qrbox{display:none}
-.qr{width:240px;height:240px;margin:0 auto;border:1px solid var(--line);border-radius:20px;padding:10px;background:var(--white)}
+.qr{width:236px;height:236px;margin:0 auto;border:1px solid var(--line);border-radius:20px;padding:10px;background:var(--white)}
 .qr svg{width:100%;height:100%;display:block}
-.qrbox p{font-size:13px;line-height:1.4;color:var(--gray);margin-top:10px;text-align:center}
+.qrbox p{font-size:13.5px;line-height:1.45;color:var(--gray);margin-top:10px;text-align:center}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--white);
   font-size:14px;padding:10px 14px;border-radius:12px;z-index:5}
@@ -67,14 +106,24 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
   background:var(--white);border:1px dashed var(--blue-200);border-radius:12px;padding:12px;color:var(--ink)}
 .debug a{color:var(--blue-deep)}
 
-/* компьютер: текст слева, QR справа */
-.wrap.desk{max-width:860px}
-.desk .card{display:grid;grid-template-columns:1fr 262px;gap:40px;align-items:center;padding:40px}
-.desk h1{font-size:34px}
+@media (max-width:359px){h1{font-size:25px}.card{padding:18px 16px 20px}}
+/* невысокий экран (браузер Телеграма на небольших телефонах): всё на одном экране без прокрутки */
+@media (max-height:720px) and (max-width:760px){.scene{display:none}}
+@media (max-height:600px) and (max-width:760px){body{padding:10px 16px 10px}.brand{margin-bottom:10px}.users{display:none}h1{font-size:26px;margin-bottom:10px}}
+
+/* компьютер: слева текст и купон, справа QR */
+.wrap.desk{max-width:880px}
+.desk .card{display:grid;grid-template-columns:1fr 270px;gap:36px;align-items:center;padding:36px}
+.desk h1{font-size:34px;margin-bottom:8px}
+.desk .lead{display:block}
+.desk .scene{height:156px;margin-bottom:12px}
+.desk .note.n1{top:12px;transform:none}
+.desk .note.n2{display:flex}
 .desk .qrbox{display:block}
-.desk .alt{text-align:left}
-@media (max-width:720px){.desk .card{grid-template-columns:1fr;gap:24px;padding:28px 22px}.desk h1{font-size:26px}}
-@media (max-width:360px){h1{font-size:23px}.card{padding:24px 18px}}
+.desk .rating{display:flex}
+.desk .rating .wide{display:inline-flex}
+.desk .users{display:none}
+@media (max-width:760px){.desk .card{grid-template-columns:1fr;gap:20px;padding:24px 20px}.desk h1{font-size:28px}}
 </style>
 </head>
 <body>
@@ -103,16 +152,48 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
 <path d="M135.347 16.9488V4.76008H138.617V13.3186H137.824L144.266 4.76008H147.247V16.9488H143.978V8.39024H144.771L138.304 16.9488H135.347Z" fill="black"/>
 </svg></div>
       <p class="status" id="status" hidden></p>
-      <h1 id="title">Скачайте «Где&nbsp;мои&nbsp;дети»</h1>
-      <p class="lead" id="lead">Приложение для&nbsp;родителей: видно, где ребёнок, и&nbsp;приходит уведомление, когда он&nbsp;дошёл до&nbsp;школы или&nbsp;вернулся домой.</p>
-      <div class="promo" id="promo" hidden>
-        <div><div class="promo-label">Код для&nbsp;активации в&nbsp;приложении</div><div class="promo-code" id="promoCode"></div></div>
-        <button type="button" class="promo-copy" id="promoCopy">Скопировать</button>
+      <h1 id="title">Всегда знайте, где ваш&nbsp;ребёнок</h1>
+      <p class="lead" id="lead">Приложение пришлёт уведомление, когда ребёнок вышел из&nbsp;школы или&nbsp;пришёл домой.</p>
+      <p class="users"><b>1,5&nbsp;млн родителей</b> в&nbsp;России уже пользуются</p>
+
+      <div class="scene" aria-hidden="true">
+        <svg class="map" viewBox="0 0 400 156" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="156" fill="#E4EEFB"/>
+          <rect x="18" y="58" width="70" height="42" rx="6" fill="#D8E6F8"/><rect x="250" y="12" width="84" height="38" rx="6" fill="#D8E6F8"/>
+          <rect x="300" y="96" width="80" height="44" rx="6" fill="#DCEBDD"/><rect x="120" y="108" width="64" height="40" rx="6" fill="#D8E6F8"/>
+          <path d="M-10 92 L410 40" stroke="#FFF2C7" stroke-width="13" fill="none"/>
+          <path d="M-10 92 L410 40" stroke="#FFE39A" stroke-width="2" fill="none"/>
+          <path d="M96 -10 L132 170" stroke="#fff" stroke-width="9" fill="none"/>
+          <path d="M226 -10 L250 170" stroke="#fff" stroke-width="9" fill="none"/>
+          <path d="M-10 142 L410 118" stroke="#fff" stroke-width="7" fill="none"/>
+          <path d="M120 64 C170 60, 190 74, 232 70 S 300 64, 330 86" stroke="#7C93B3" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+          <circle cx="120" cy="64" r="6" fill="#0085FF" stroke="#fff" stroke-width="3"/>
+          <g transform="translate(256 38)"><path d="M12 0C5.4 0 0 5.2 0 11.6 0 20.3 12 30 12 30s12-9.7 12-18.4C24 5.2 18.6 0 12 0z" fill="#FE3B84"/><circle cx="12" cy="11.5" r="4.6" fill="#fff"/></g>
+          <circle cx="330" cy="86" r="6" fill="#0085FF" stroke="#fff" stroke-width="3"/>
+        </svg>
+        <div class="note n1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div><div><b>Вышел из&nbsp;школы</b><span>7 мин назад</span></div></div>
+        <div class="note n2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div><div><b>Идёт домой</b><span>будет через 15 мин</span></div></div>
       </div>
-      <a class="cta" id="cta" href="#" hidden>Скачать бесплатно</a>
+
+      <p class="rating">
+        <span><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b>4,7</b> App&nbsp;Store</span>
+        <span><svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg><b>4,7</b> Google&nbsp;Play</span>
+        <span class="wide"><b>1,5&nbsp;млн</b> родителей в&nbsp;России</span>
+      </p>
+
+      <div class="coupon" id="promo" hidden>
+        <div class="coupon-label">Код на&nbsp;бесплатный доступ</div>
+        <button type="button" class="code-btn" id="promoCopy" aria-label="Скопировать код"><span class="coupon-code" id="promoCode"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></button>
+        <div class="code-hint" id="codeHint">Нажмите на&nbsp;код, чтобы скопировать</div>
+        <ol class="steps">
+          <li><span class="t">Скачайте и&nbsp;откройте приложение</span></li>
+          <li><span class="t">На&nbsp;экране с&nbsp;картой нажмите <span class="burger" aria-label="меню"><i></i><i></i><i></i></span> слева вверху</span></li>
+          <li><span class="t">Выберите <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>Ввести промокод</span> и&nbsp;вставьте код</span></li>
+        </ol>
+      </div>
+      <a class="cta" id="cta" href="#" hidden><span id="ctaLabel">Скачать бесплатно</span></a>
+      <p class="note-under" id="copyNote" hidden>Код скопируется автоматически</p>
       <p class="alt" id="altRuStore" hidden>Нет Google&nbsp;Play? <a id="ruStore" href="#">Скачать в&nbsp;RuStore</a></p>
-      <p class="alt" id="hintSafari" hidden>Если App&nbsp;Store не&nbsp;открылся, откройте эту страницу в&nbsp;Safari через меню браузера.</p>
-      <p class="alt" id="altShare" hidden>Не&nbsp;получается отсканировать? <a id="tgShare" href="#" target="_blank" rel="noopener">Отправьте ссылку себе в&nbsp;Телеграм</a> и&nbsp;откройте её на&nbsp;телефоне.</p>
       <noscript>
         <div class="stores">
           <a href="https://apps.apple.com/ru/app/id1620377191">App Store</a>
@@ -122,9 +203,11 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
     </div>
     <div class="qrbox" id="qrbox" hidden>
       <div class="qr" id="qr"></div>
-      <p>Код ведёт в&nbsp;App&nbsp;Store или&nbsp;Google&nbsp;Play&nbsp;– смотря какой телефон.</p>
+      <p>Наведите камеру телефона на&nbsp;код&nbsp;– откроется App&nbsp;Store или&nbsp;Google&nbsp;Play.</p>
+      <p class="alt" id="altShare">Не&nbsp;получается отсканировать? <a id="tgShare" href="#" target="_blank" rel="noopener">Отправьте ссылку себе в&nbsp;Телеграм</a></p>
     </div>
   </section>
+
   <div class="debug" id="debug" hidden></div>
 </main>
 <div class="toast" id="toast" hidden></div>
@@ -142,9 +225,10 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
     oneLinkBase: 'https://gdemoideti.onelink.me/BfYh/',   // шаблон OneLink, к нему добавляется код ссылки блогера (?l=)
     longLink: { pid: 'bloggers', c: 'paid' },             // если кода ссылки нет – собираем длинную ссылку из ?b= и ?ch=
     ruStore: 'https://www.rustore.ru/catalog/app/ru.gdemoideti.parent',
-    mode: 'auto',          // 'auto' – телефон уходит в стор сам; 'button' – ждём нажатия (или ?m=b в ссылке)
+    mode: 'auto',          // без промокода: 'auto' – телефон уходит в стор сам; с промокодом – всегда ждём нажатия (копирование кода)
     safariShare: 0.5,      // доля iPhone-визитов из Телеграма, которые выводим в Safari (A/B); 1 – всех, 0 – никого
-    redirectDelay: 250,    // мс до перехода: страница успевает отрисоваться
+    redirectDelay: 250,    // мс до автоперехода: страница успевает отрисоваться
+    copyPause: 650,        // мс между нажатием (код скопирован) и переходом в стор
     fallbackAfter: 2500,   // мс: если человек всё ещё здесь – показываем подсказки
     escapeCheck: 1800,     // мс: если Safari не открылся – ведём в App Store напрямую
     ymId: ''               // номер счётчика Яндекс Метрики, если нужен
@@ -154,7 +238,8 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
      Параметры ссылки
      ?b=  af_ad блогера          ?l=  код короткой OneLink (то, что после /BfYh/)
      ?p=  промокод блогера       ?ch= площадка для длинной ссылки (telegram, instagram…)
-     ?m=b режим кнопки           ?debug=1 – без переходов, с панелью проверки
+     ?m=b режим кнопки, ?m=a автопереход (с промокодом по умолчанию – кнопка)
+     ?debug=1 – без переходов, с панелью проверки
      ?preview=ios|ios-tg|ios-tg16|ios-ig|android|desktop – посмотреть экран без перехода
      ============================================================ */
   var q = new URLSearchParams(location.search);
@@ -166,10 +251,13 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
     p: pick('p', /^[A-Za-z0-9А-Яа-яЁё]{3,24}$/),
     preview: pick('preview', /^(ios|ios-tg|ios-tg16|ios-ig|android|desktop)$/),
     v: pick('v', /^(safari|direct)$/),
-    via: pick('via', /^(share)$/),   // ссылку переслали себе с компьютера
+    via: pick('via', /^(share)$/),             // ссылку переслали себе с компьютера
+    t: pick('t', /^[A-Za-z0-9_\-]{1,24}$/),    // метка теста – уходит в af_sub4
+    c: pick('c', /^[A-Za-z0-9_\-]{2,24}$/),    // кампания для длинной ссылки (например, test_lp)
     debug: q.get('debug') === '1'
   };
-  P.mode = q.get('m') === 'b' ? 'button' : CFG.mode;
+  var m = q.get('m');
+  P.mode = m === 'b' ? 'button' : m === 'a' ? 'auto' : P.p ? 'button' : CFG.mode;   // код копируется только по нажатию
   var noNav = P.debug || !!P.preview;   // в режиме проверки никуда не уходим
 
   /* ============================================================
@@ -207,7 +295,7 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
   E.tag = !E.mobile ? 'desktop' : E.tgIOS ? 'tg' : E.ig ? 'ig' : E.fb ? 'fb' : 'other';
 
   /* ============================================================
-     Ссылка AppsFlyer: af_sub1 – путь, af_sub2 – где открыли
+     Ссылка AppsFlyer: af_sub1 – путь, af_sub2 – где открыли, af_sub3 – пересылка, af_sub4 – метка теста
      ============================================================ */
   function oneLink(sub1) {
     var u;
@@ -216,13 +304,14 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
     } else {
       u = new URL(CFG.oneLinkBase.replace(/\/$/, ''));
       u.searchParams.set('pid', CFG.longLink.pid);
-      u.searchParams.set('c', CFG.longLink.c);
+      u.searchParams.set('c', P.c || CFG.longLink.c);
       u.searchParams.set('af_channel', P.ch || 'telegram');
       if (P.b) u.searchParams.set('af_ad', P.b);
     }
     u.searchParams.set('af_sub1', sub1);
     u.searchParams.set('af_sub2', E.tag);
     if (P.via) u.searchParams.set('af_sub3', P.via);
+    if (P.t) u.searchParams.set('af_sub4', P.t);
     return u.toString();
   }
 
@@ -259,28 +348,26 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
      ============================================================ */
   var $ = function (id) { return document.getElementById(id); };
   function show(id, on) { $(id).hidden = !on; }
+  function storeName() { return R.kind === 'android' ? 'Google Play' : R.kind === 'ios-safari' ? 'Safari' : 'App Store'; }
 
   function render(fallback) {
     var desk = R.kind === 'desktop';
     $('wrap').classList.toggle('desk', desk);
     show('qrbox', desk);
-    show('altShare', desk);
     show('cta', !desk);
+    show('copyNote', !desk && !!P.p);
     show('altRuStore', !desk && R.kind === 'android');
-    show('hintSafari', !desk && E.tgIOS && fallback);
     show('promo', !!P.p);
+    $('ctaLabel').textContent = 'Скачать бесплатно';
+    $('cta').classList.remove('done');
 
     if (desk) {
-      $('title').innerHTML = 'Скачайте «Где&nbsp;мои&nbsp;дети» на&nbsp;телефон';
-      $('lead').innerHTML = 'Откройте камеру на&nbsp;телефоне и&nbsp;наведите её на&nbsp;код&nbsp;– появится ссылка на&nbsp;App&nbsp;Store или&nbsp;Google&nbsp;Play.';
       if (!$('qr').firstChild) $('qr').innerHTML = qrSvg(R.url);
       show('status', false);
       return;
     }
-    // пока уходим в стор – строка «Открываем…»; если человек вернулся – обычная страница с кнопкой
-    var store = R.kind === 'android' ? 'Google&nbsp;Play' : 'App&nbsp;Store';
-    var text = '';
-    if (!fallback && P.mode === 'auto') text = R.kind === 'ios-safari' ? 'Открываем Safari…' : 'Открываем ' + store + '…';
+    // автопереход – строка «Открываем…»; режим кнопки и возврат на страницу – без неё
+    var text = (!fallback && P.mode === 'auto') ? 'Открываем ' + storeName().replace(' ', '&nbsp;') + '…' : '';
     $('status').innerHTML = text;
     show('status', !!text);
   }
@@ -315,7 +402,7 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
   function shareUrl() {   // та же страница, но с пометкой via=share – на телефоне она поведёт своим путём
     try {
       var u = new URL(location.href);
-      ['debug', 'preview', 'v', 'm', 'via'].forEach(function (k) { u.searchParams.delete(k); });
+      ['debug', 'preview', 'v', 'm', 'via'].forEach(function (k) { u.searchParams.delete(k); });   // t оставляем – тест виден и после пересылки
       u.searchParams.set('via', 'share');
       return u.toString();
     } catch (e) { return location.href; }
@@ -340,13 +427,13 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
   /* ============================================================
      Переходы
      ============================================================ */
-  var left = false;
+  var left = false, busy = false;
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') left = true;
-    else if (left && R.kind !== 'desktop') render(true);   // вернулись из стора или Safari
+    else if (left && R.kind !== 'desktop') { busy = false; render(true); }   // вернулись из стора или Safari
   });
   window.addEventListener('pagehide', function () { left = true; });
-  window.addEventListener('pageshow', function (e) { if (e.persisted && R.kind !== 'desktop') render(true); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && R.kind !== 'desktop') { busy = false; render(true); } });
 
   function go(url) {
     if (noNav) { log('переход: ' + url); return; }
@@ -370,17 +457,35 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
   $('cta').href = R.url;
   $('cta').addEventListener('click', function (e) {
     e.preventDefault();
-    if (P.p) copyText(P.p, 'Код скопирован');
+    if (busy) return;
+    busy = true;
     track('lp_cta');
-    act();
+    if (P.p) {   // копируем код и даём увидеть, что он скопирован
+      copyText(P.p, null);
+      codeCopied();
+      track('lp_promo_copy', { how: 'cta' });
+      $('ctaLabel').textContent = 'Код скопирован, открываем ' + storeName() + '…';
+      $('cta').classList.add('done');
+      setTimeout(function () { act(); if (noNav) busy = false; }, CFG.copyPause);
+    } else {
+      act();
+      if (noNav) busy = false;
+    }
   });
   $('ruStore').href = CFG.ruStore + '?referrerId=' + encodeURIComponent(P.b || 'landing');
   $('ruStore').addEventListener('click', function (e) {
+    if (P.p) copyText(P.p, null);
     track('lp_rustore');
     if (noNav) { e.preventDefault(); log('переход: ' + this.href); }
   });
   $('promoCode').textContent = P.p;
-  $('promoCopy').addEventListener('click', function () { copyText(P.p, 'Код скопирован'); track('lp_promo_copy'); });
+  var hintTimer;
+  function codeCopied() {   // нажали на код или на «Скачать бесплатно» – показываем, что код в буфере
+    var h = $('codeHint'); h.textContent = 'Код скопирован'; h.classList.add('ok');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { h.innerHTML = 'Нажмите на&nbsp;код, чтобы скопировать'; h.classList.remove('ok'); }, 2500);
+  }
+  $('promoCopy').addEventListener('click', function () { copyText(P.p, null); codeCopied(); track('lp_promo_copy', { how: 'code' }); });
   $('tgShare').href = 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl()) +
     '&text=' + encodeURIComponent('Скачать «Где мои дети» на телефон');
   $('tgShare').addEventListener('click', function (e) {
@@ -408,7 +513,7 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
       'определено по браузеру: iPhone ' + D.ios + ' · Android ' + D.android + ' · iOS ' + D.iosVer +
       ' · браузер Телеграма ' + D.tgIOS + ' (обработчики ' + D.tgHandlers + ', сборка ' + D.realBuild + ')\n' +
       (P.preview ? 'просмотр экрана: ' + P.preview + '\n' : '') +
-      'Instagram: ' + E.ig + ' · метка af_sub2: ' + E.tag + '\n' +
+      'Instagram: ' + E.ig + ' · метка af_sub2: ' + E.tag + ' · режим: ' + P.mode + '\n' +
       'путь: ' + R.kind + (R.variant ? ' · вариант: ' + R.variant : '') + '\n' +
       'ссылка: ' + R.url.replace(/</g, '&lt;');
   }
@@ -428,7 +533,7 @@ h1{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;lette
     setTimeout(act, CFG.redirectDelay);
     setTimeout(function () { if (!left) render(true); }, CFG.fallbackAfter);
   } else {
-    render(P.mode === 'auto');   // вернулся повторно или режим проверки – экран с кнопкой и подсказками
+    render(P.mode === 'auto');   // режим кнопки – обычный экран; вернулся повторно или проверка – экран с подсказками
   }
 })();
 </script>
